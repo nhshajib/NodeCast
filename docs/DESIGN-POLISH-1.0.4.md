@@ -110,3 +110,5 @@ be certified from browser previews.
 
 Design guidance: [unslop](../.claude/skills/unslop/SKILL.md), by
 [Damir Sokolovsky](https://heydamir.design/unslop), CC BY 4.0.
+
+The [website workflow](https://github.com/nhshajib/NodeCast/actions/runs/46204972393) and main-branch Navigation validation passed for commit `2a2a5984560a6ee74bfde8392e0bc10b0936b01a`. Live checks on November 29 confirmed all three download pages serve 1.0.4 with matching public checksums; package links return HTTP 200 and six live screenshot hashes match the native packages. See [live-site.json](../verification/glowtv/design-polish-1.0.4/live-site.json).

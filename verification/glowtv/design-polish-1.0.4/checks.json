@@ -1468,6 +1468,9 @@
         "bytes": 240597887
       }
     },
-    "deployment": "pending final push"
+    "deployment": "passed",
+    "deploymentWorkflow": "https://github.com/nhshajib/NodeCast/actions/runs/46204972393",
+    "websiteCommit": "2a2a5984560a6ee74bfde8392e0bc10b0936b01a",
+    "liveVerification": "All three live pages show 1.0.4 and matching release checksums; download HEAD requests return 200; six screenshot hashes match the new native packages."
   }
 }

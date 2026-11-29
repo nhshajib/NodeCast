@@ -16,6 +16,3 @@ Native iPhone and iPad checks: https://github.com/nhshajib/NodeCast/actions/runs
 Publication: https://github.com/nhshajib/NodeCast/actions/runs/46204414860
 
 Physical-device checks were skipped by owner decision. Existing installation instructions are unchanged.
-
-## Earlier notes
-

@@ -1,0 +1,66 @@
+{
+  "checkedAt": "2026-11-29T00:10:51.581396+00:00",
+  "websiteCommit": "2a2a5984560a6ee74bfde8392e0bc10b0936b01a",
+  "downloads": {
+    "ios": {
+      "url": "https://glowtv.app/download/iphone/",
+      "status": 200,
+      "version": "1.0.4",
+      "checksumMatchesRelease": true,
+      "downloadResolves": true,
+      "bytes": 33034285,
+      "sha256": "d245997a59327870bfd35134f72aab08a8bc10e0c77c5617b23bc0def147ac55"
+    },
+    "android": {
+      "url": "https://glowtv.app/download/android/",
+      "status": 200,
+      "version": "1.0.4",
+      "checksumMatchesRelease": true,
+      "downloadResolves": true,
+      "bytes": 242149257,
+      "sha256": "3432888a9766def774f799f81ecace9349e4684ded17014c98d9b6d982475d52"
+    },
+    "tv": {
+      "url": "https://glowtv.app/download/tv/",
+      "status": 200,
+      "version": "1.0.4",
+      "checksumMatchesRelease": true,
+      "downloadResolves": true,
+      "bytes": 240597887,
+      "sha256": "07d1a71ad507eff07808362bf7061837b580a1b82d8d518944f912fa8fb167ec"
+    }
+  },
+  "screenshots": {
+    "ios-home": {
+      "matchesNativePackage": true,
+      "sha256": "aa120324d671db1641fccf418735d368759d451ef21b86d45e29040939ed226f"
+    },
+    "ios-player": {
+      "matchesNativePackage": true,
+      "sha256": "72aac038ed49dbb1e120749db3e502058fba96fa306a29b751fc0f8456263c4e"
+    },
+    "android-home": {
+      "matchesNativePackage": true,
+      "sha256": "db1cc04d58a8f8a0c9b9b58b759fe90d43cdf62b6dbcef25ac3462951858e8de"
+    },
+    "android-player": {
+      "matchesNativePackage": true,
+      "sha256": "d06857d030ed853f3d75fdaac06eb902bb677c54e67a7773cfe595413b393b30"
+    },
+    "tv-home": {
+      "matchesNativePackage": true,
+      "sha256": "fe3119951941dceef499fe2c5efed848888e1f096fe0098f87c6ce0000f614b0"
+    },
+    "tv-player": {
+      "matchesNativePackage": true,
+      "sha256": "3963b2c519d9acf239b3b2b41e6006b3d0b99d5cc4ef1b1209a4c9796ee413f5"
+    }
+  },
+  "downloadBaselines": {
+    "_note": "Downloads from distribution sites other than GitHub, as reported by the GlowTV owner. They are a fixed starting point: GitHub downloads of every version are added on top, so the total never resets.",
+    "ios": 658,
+    "android": 4800,
+    "tv": 2300
+  },
+  "installInstructionsChanged": false
+}
