@@ -1,10 +1,16 @@
 {
-  "workflow": "https://github.com/nhshajib/NodeCast/actions/runs/45723583990",
-  "source": "cff547e8884f2ce0abc93930c401eef56f5443c7",
+  "workflow": "https://github.com/nhshajib/NodeCast/actions/runs/45832187315",
+  "source": "792bd9c9fc55e6a0fc3b32f953600634c448f340",
   "capture": "android-player.png",
-  "sha256": "29c6b3acb0a2cce1856df0e67a08aad248d16a17ddeb417224290768357d00fa",
-  "greenVideoBandFraction": 0.04749119718309859,
+  "sha256": "88cc96ac1ccdc9e5254225ad599d3010eedefd0b4e34f5300f6237cddee00539",
+  "greenVideoBandFraction": 0.04738116197183099,
   "darkSceneRegionFraction": 1.0,
+  "darkSceneNormalizedBounds": [
+    0.2,
+    0.245,
+    0.8,
+    0.255
+  ],
   "result": "Both original scene colors are present in the native player capture",
   "scope": "Native screenshot inspection; physical-device playback is separate."
 }

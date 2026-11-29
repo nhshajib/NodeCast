@@ -1,10 +1,16 @@
 {
-  "workflow": "https://github.com/nhshajib/NodeCast/actions/runs/44861113578",
-  "source": "ac9bf14618c6348b5c9a7993ce10f2dc6de01cfb",
+  "workflow": "https://github.com/nhshajib/NodeCast/actions/runs/45828793220",
+  "source": "792bd9c9fc55e6a0fc3b32f953600634c448f340",
   "capture": "ios-player.png",
-  "sha256": "bba3cece6a958e8495394748c30dd8a6924934a9ff601973910eb10635298310",
-  "greenVideoBandFraction": 0.07799744897959184,
+  "sha256": "102346b0d6df04276a60142f7ab03a99d3aac6c0a6bf73c5e68a6cde7e35acaa",
+  "greenVideoBandFraction": 0.034204931972789114,
   "darkSceneRegionFraction": 1.0,
+  "darkSceneNormalizedBounds": [
+    0.2,
+    0.22,
+    0.8,
+    0.23
+  ],
   "result": "Both original scene colors are present in the native player capture",
   "scope": "Native screenshot inspection; physical-device playback is separate."
 }

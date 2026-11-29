@@ -1,0 +1,29 @@
+{
+  "version": "1.0.4",
+  "buildNumber": "10005",
+  "sourceCommit": "792bd9c9fc55e6a0fc3b32f953600634c448f340",
+  "buildRun": 45828793220,
+  "bytes": 33034285,
+  "sha256": "d245997a59327870bfd35134f72aab08a8bc10e0c77c5617b23bc0def147ac55",
+  "minimumOS": "iOS 16.4 or later",
+  "bundleIdentifier": "com.nhshajib.nodecast",
+  "architectures": [
+    "arm64"
+  ],
+  "deviceFamilies": [
+    1,
+    2
+  ],
+  "platform": "iphoneos",
+  "embeddedJSAndVLC": "passed",
+  "ownerFilmsByteIdentical": {
+    "glowtv-launch-portrait.mp4": "b582afe7c7a46867322f226fe83093d19276be8a3256ce8313b0d03cff0755d4",
+    "glowtv-launch-landscape.mp4": "8f18253f9ff4ed57e47fd1c69399fcd2fa5ed954f33cd6cf0967e3b370b59e90"
+  },
+  "nativeIPhoneTests": 2,
+  "nativeIPadTests": 2,
+  "nativeOriginalScenePixels": "passed",
+  "physicalDeviceTested": false,
+  "publishRun": 46204414860,
+  "release": "https://github.com/nhshajib/NodeCast/releases/tag/ios-v1.0.4"
+}

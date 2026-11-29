@@ -1,20 +1,20 @@
 {
-  "assetId": 793634374,
-  "downloadCount": 0,
-  "version": "1.0.3",
-  "tag": "android-v1.0.3",
-  "publishedAt": "2026-11-26T00:00:07Z",
-  "source": "https://github.com/nhshajib/NodeCast/releases/tag/android-v1.0.3",
+  "assetId": 796174548,
+  "downloadCount": 4,
+  "version": "1.0.4",
+  "tag": "android-v1.0.4",
+  "publishedAt": "2026-11-26T14:04:44Z",
+  "source": "https://github.com/nhshajib/NodeCast/releases/tag/android-v1.0.4",
   "prerelease": false,
   "legacy": false,
   "file": "GlowTV.apk",
-  "url": "https://github.com/nhshajib/NodeCast/releases/download/android-v1.0.3/GlowTV.apk",
+  "url": "https://github.com/nhshajib/NodeCast/releases/download/android-v1.0.4/GlowTV.apk",
   "size": 242149257,
-  "sha256": "2ef3ca5349b84c4b4a69676ac3e7a1add0121fc2ddc119e8579e98ce257bee49",
-  "checksumUrl": "https://github.com/nhshajib/NodeCast/releases/download/android-v1.0.3/GlowTV.apk.sha256",
+  "sha256": "3432888a9766def774f799f81ecace9349e4684ded17014c98d9b6d982475d52",
+  "checksumUrl": "https://github.com/nhshajib/NodeCast/releases/download/android-v1.0.4/GlowTV.apk.sha256",
   "minimumOS": "Android API 24 or later",
-  "previousDownloadCount": 44,
-  "checkedAt": "2026-11-26T00:00:49.177Z",
+  "previousDownloadCount": 47,
+  "checkedAt": "2026-11-29T00:03:47.642Z",
   "edition": "android",
   "features": [
     {
@@ -43,10 +43,11 @@
     }
   ],
   "changes": [
-    "The old native splash logo is removed. GlowTV’s launch film starts after the system handoff, while fonts load alongside it.",
-    "Previous and Next channel controls are visible during normal playback on both native and VLC players.",
-    "VLC uses a quieter header, centered transport and bottom audio, player and fullscreen actions.",
-    "Prepared search data is reused between queries, with fewer catalogue rebuilds for recent channels.",
-    "Existing playlists, favorites, signing, backups and playback engines are retained."
+    "Clearer headings, consistent spacing and compact channel and Settings rows across phone, tablet and TV.",
+    "Poster actions sit below artwork. Series pages have one title and visible option states; larger phone text uses readable library rows.",
+    "Previous and Next live-channel controls on native and VLC playback, with dark surfaces that keep controls readable over bright video.",
+    "Aligned guide rows, clearer selected days and an explicit On now label.",
+    "Favorite-channel Home, pinned Live TV categories and pull to refresh with loading placeholders.",
+    "The supplied launch film replaces the old splash mark; existing playlists, backups, signing and navigation animations are retained."
   ]
 }

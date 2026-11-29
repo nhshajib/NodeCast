@@ -1,0 +1,41 @@
+{
+  "sourceCommit": "792bd9c9fc55e6a0fc3b32f953600634c448f340",
+  "version": "1.0.4",
+  "build": 10005,
+  "buildRun": 45828787534,
+  "physicalDeviceTested": false,
+  "assets": {
+    "GlowTV-TV.apk": {
+      "bytes": 240597887,
+      "sha256": "07d1a71ad507eff07808362bf7061837b580a1b82d8d518944f912fa8fb167ec",
+      "architectures": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86_64"
+      ],
+      "signingCertificateSha256": "574b336bbb5343852e5c72612d2ed436c9bf4a9966fa8725bf4964a15d1b168c",
+      "embeddedRuntimeVersion": "1.0.4",
+      "minimumOS": "Android API 24 or later"
+    },
+    "GlowTV-TV-armeabi-v7a.apk": {
+      "bytes": 73239157,
+      "sha256": "1546fccc5a0e6da48358d8fd955a19fe85fd606505b3503e9ad071295f08c157",
+      "architectures": [
+        "armeabi-v7a"
+      ],
+      "signingCertificateSha256": "574b336bbb5343852e5c72612d2ed436c9bf4a9966fa8725bf4964a15d1b168c",
+      "embeddedRuntimeVersion": "1.0.4",
+      "minimumOS": "Android API 24 or later"
+    }
+  },
+  "ownerFilmsByteIdentical": {
+    "glowtv-launch-portrait.mp4": "b582afe7c7a46867322f226fe83093d19276be8a3256ce8313b0d03cff0755d4",
+    "glowtv-launch-landscape.mp4": "8f18253f9ff4ed57e47fd1c69399fcd2fa5ed954f33cd6cf0967e3b370b59e90"
+  },
+  "transparentCompiledSplashVariants": 5,
+  "nativeDesignRun": 45832187315,
+  "nativeFullRun": 45833336925,
+  "publishRun": 45835686431,
+  "release": "https://github.com/nhshajib/NodeCast/releases/tag/glowtv-android-v1.0.4",
+  "nativeChecks": "passed"
+}

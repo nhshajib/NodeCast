@@ -18,6 +18,14 @@ export function editionFeatures(platform:DownloadPlatform,version:string):string
  return features[platform].map(([title,text])=>title==='Favorites, lists and history'?['Your favorites first','Keep a favorite live channel on Home, pin Live TV categories, build lists and resume recent viewing.']:title==='A lighter channel library'?[title,'Keep favorite Live TV categories first. Use a text list, enable logos or a grid, and hold OK or press Menu on a category to pin it.']:title==='Playback your way'?['Playback, in focus','Centered transport controls and a bottom timeline keep the picture clear. Audio, subtitles and supported player options stay close.']:title==='Your playlists, together'?[title,text+(platform==='tv'?'':' Pull to refresh Home or a library without leaving the screen.')]:[title,text]);
 }
 export function versionHighlights(platform:DownloadPlatform,version:string):string[]{
+ if(version==='1.0.4')return [
+  'Clearer headings, consistent spacing and compact channel and Settings rows across phone, tablet and TV.',
+  'Poster actions sit below artwork. Series pages have one title and visible option states; larger phone text uses readable library rows.',
+  'Previous and Next live-channel controls on native and VLC playback, with dark surfaces that keep controls readable over bright video.',
+  'Aligned guide rows, clearer selected days and an explicit On now label.',
+  platform==='tv'?'A shorter favorite-channel hero with aligned actions, more room around focus rings, and a guide that opens from the saved catalogue in Settings.':'Favorite-channel Home, pinned Live TV categories and pull to refresh with loading placeholders.',
+  'The supplied launch film replaces the old splash mark; existing playlists, backups, signing and navigation animations are retained.',
+ ];
  if(version==='1.0.3')return [
   'The old native splash logo is removed. GlowTV’s launch film starts after the system handoff, while fonts load alongside it.',
   'Previous and Next channel controls are visible during normal playback on both native and VLC players.',

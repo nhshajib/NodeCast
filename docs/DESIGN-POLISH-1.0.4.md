@@ -43,8 +43,9 @@ The supplied launch films remain unchanged.
   hide/reveal. No browser page errors or public-IP requests were observed.
 - Changed text pairs measure 5.05:1–15.32:1, including player controls
   composited over a pure-white video frame.
-- Native verification and publication are pending for build 10005. Existing
-  public downloads remain untouched until the relevant native gate passes.
+- Native verification and publication passed for build 10005. Android phone,
+  TV and iPhone/iPad are public stable 1.0.4 releases. All 32 selected native
+  captures passed the original-video-color check and were packaged for the site.
 
 ### Review screenshots
 
@@ -71,7 +72,37 @@ test. Its design test failed because XCUITest spent longer than the four-second
 chrome timeout re-resolving a Back tap after restoring the mini player. The test
 now verifies the visible Back control and taps its coordinates immediately,
 restoring controls first if hidden. Assertions and production chrome timing
-remain unchanged; a fresh simulator run must confirm it.
+remain unchanged. Run 45828793220 confirmed the fix: two iPhone and two iPad
+tests passed, followed by successful compilation and verification of the ARM64 IPA.
+
+## Release verification
+
+| Edition | Native checks | Guarded publication | Stable release |
+| --- | --- | --- | --- |
+| Android phone | [Design](https://github.com/nhshajib/NodeCast/actions/runs/45832187315), [full phone job](https://github.com/nhshajib/NodeCast/actions/runs/45832193493/job/139951557566) | [Passed](https://github.com/nhshajib/NodeCast/actions/runs/45835227262) | [android-v1.0.4](https://github.com/nhshajib/NodeCast/releases/tag/android-v1.0.4) |
+| Android TV / Fire TV | [Design](https://github.com/nhshajib/NodeCast/actions/runs/45837260090), [full remote suite](https://github.com/nhshajib/NodeCast/actions/runs/45833336925) | [Passed](https://github.com/nhshajib/NodeCast/actions/runs/45835686431) | [glowtv-android-v1.0.4](https://github.com/nhshajib/NodeCast/releases/tag/glowtv-android-v1.0.4) |
+| iPhone / iPad | [Full build and both simulator suites](https://github.com/nhshajib/NodeCast/actions/runs/45828793220) | [Passed](https://github.com/nhshajib/NodeCast/actions/runs/46204414860) | [ios-v1.0.4](https://github.com/nhshajib/NodeCast/releases/tag/ios-v1.0.4) |
+
+The original combined Android full run failed in its TV job: the emulator's
+swangle renderer reported invalid color buffers and failed to display episode
+two. The phone job passed. The unchanged TV APK and unchanged full assertions
+passed with `swiftshader_indirect`; no player engine or decoder was modified.
+Capture-only retries fixed a short scrolling deadline and explicitly enabled
+logos. For TV Home, the unscrolled capture from the first passing design run is
+retained with per-image provenance; it shows the supported logos-off state.
+
+Package sizes and checksums are recorded in
+[mobile-package.json](../verification/glowtv/design-polish-1.0.4/mobile-package.json),
+[tv-package.json](../verification/glowtv/design-polish-1.0.4/tv-package.json) and
+[ios-package.json](../verification/glowtv/design-polish-1.0.4/ios-package.json).
+Native galleries are under [verification/glowtv/native](../verification/glowtv/native/).
+
+Website validation: static build passed; Astro checked 29 files with zero errors,
+warnings or hints; all 10 download/count tests passed. The full 27-page audit
+reported zero accessibility, HTML, runtime or request errors. The independently
+merged SEO change is retained. Download totals keep the owner's original
+658/4800/2300 baseline plus GitHub downloads across versions. Installation-guide
+content and edition README instructions are unchanged.
 
 Physical-device checks are skipped by owner decision. Native focus rings,
 D-pad navigation, VoiceOver/TalkBack, Dynamic Type and iPad orientation cannot

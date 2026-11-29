@@ -1,3 +1,26 @@
+# GlowTV 1.0.4 · Android mobile · build 10005
+
+[Stable release](https://github.com/nhshajib/NodeCast/releases/tag/android-v1.0.4) · [Direct APK](https://github.com/nhshajib/NodeCast/releases/download/android-v1.0.4/GlowTV.apk)
+
+- Clearer headings, consistent spacing and compact channel and Settings rows across phone, tablet and TV.
+- Poster actions sit below artwork. Series pages have one title and visible option states; larger phone text uses readable library rows.
+- Previous and Next live-channel controls on native and VLC playback, with dark surfaces that keep controls readable over bright video.
+- Aligned guide rows, clearer selected days and an explicit On now label.
+- Favorite-channel Home, pinned Live TV categories and pull to refresh with loading placeholders.
+- The supplied launch film replaces the old splash mark; existing playlists, backups, signing and navigation animations are retained.
+
+242,149,257 bytes. SHA-256: `3432888a9766def774f799f81ecace9349e4684ded17014c98d9b6d982475d52`.
+
+Native design audit: https://github.com/nhshajib/NodeCast/actions/runs/45832187315
+
+Full edition job: https://github.com/nhshajib/NodeCast/actions/runs/45832193493/job/139951557566
+
+Publication: https://github.com/nhshajib/NodeCast/actions/runs/45835227262
+
+Physical-device checks were skipped by owner decision. Existing installation instructions are unchanged.
+
+## Earlier notes
+
 # GlowTV 1.0.3 · Android mobile · build 10004
 
 [Stable mobile release](https://github.com/nhshajib/NodeCast/releases/tag/android-v1.0.3) · [Direct APK](https://github.com/nhshajib/NodeCast/releases/download/android-v1.0.3/GlowTV.apk)

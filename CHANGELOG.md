@@ -1,6 +1,8 @@
 # GlowTV changes
 
-## 1.0.4 — November 26, 2026 (verification in progress)
+## 1.0.4 — November 26, 2026
+
+Android phone and TV were published on November 26; iPhone/iPad followed on November 29 after the native simulator checks passed. All three editions are stable, build 10005.
 
 - A consistent type hierarchy, 16-point phone gutters, 24-point tablet gutters, compact channel rows and grouped Settings.
 - Poster favorite actions below the artwork, one series title, visible series option states, and readable rows at large text sizes.

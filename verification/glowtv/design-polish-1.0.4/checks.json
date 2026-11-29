@@ -1427,10 +1427,47 @@
     }
   },
   "native": {
+    "status": "passed; all three editions published stable",
     "androidBuild": 45828787534,
-    "iPhoneBuild": 45828793220,
-    "status": "running; not yet verified",
-    "physicalDeviceTested": false
+    "mobileDesign": 45832187315,
+    "mobileFullJob": "https://github.com/nhshajib/NodeCast/actions/runs/45832193493/job/139951557566",
+    "tvDesign": 45837260090,
+    "tvFull": 45833336925,
+    "iPhoneAndIPadBuild": 45828793220,
+    "iPhoneTests": 2,
+    "iPadTests": 2,
+    "nativeCaptures": 32,
+    "allOriginalVideoSceneChecks": "passed",
+    "physicalDeviceTested": false,
+    "tvRendererNote": "Initial swangle full run failed to display episode two. Same APK and full assertions passed using swiftshader_indirect."
   },
-  "installationInstructionsChanged": false
+  "installationInstructionsChanged": false,
+  "website": {
+    "build": "passed",
+    "typecheck": "29 files; zero errors, warnings or hints",
+    "tests": 10,
+    "auditedPages": 27,
+    "auditErrors": [],
+    "downloads": {
+      "ios": {
+        "version": "1.0.4",
+        "url": "https://github.com/nhshajib/NodeCast/releases/download/ios-v1.0.4/GlowTV-1.0.4-unsigned.ipa",
+        "sha256": "d245997a59327870bfd35134f72aab08a8bc10e0c77c5617b23bc0def147ac55",
+        "bytes": 33034285
+      },
+      "android": {
+        "version": "1.0.4",
+        "url": "https://github.com/nhshajib/NodeCast/releases/download/android-v1.0.4/GlowTV.apk",
+        "sha256": "3432888a9766def774f799f81ecace9349e4684ded17014c98d9b6d982475d52",
+        "bytes": 242149257
+      },
+      "tv": {
+        "version": "1.0.4",
+        "url": "https://github.com/nhshajib/NodeCast/releases/download/glowtv-android-v1.0.4/GlowTV-TV.apk",
+        "sha256": "07d1a71ad507eff07808362bf7061837b580a1b82d8d518944f912fa8fb167ec",
+        "bytes": 240597887
+      }
+    },
+    "deployment": "pending final push"
+  }
 }

@@ -1,14 +1,14 @@
 {
-  "version": "1.0.2",
+  "version": "1.0.4",
   "file": "GlowTV-TV.apk",
-  "download": "https://github.com/nhshajib/NodeCast/releases/download/glowtv-v1.0.2/GlowTV-TV.apk",
-  "release": "https://github.com/nhshajib/NodeCast/releases/tag/glowtv-v1.0.2",
-  "bytes": 240646927,
-  "sha256": "9617f1f4ff2e30e2f23b9d641210002940c264bc416a3121ea7ddd1b19a5ee26",
+  "download": "https://github.com/nhshajib/NodeCast/releases/download/glowtv-android-v1.0.4/GlowTV-TV.apk",
+  "release": "https://github.com/nhshajib/NodeCast/releases/tag/glowtv-android-v1.0.4",
+  "bytes": 240597887,
+  "sha256": "07d1a71ad507eff07808362bf7061837b580a1b82d8d518944f912fa8fb167ec",
   "minimumOS": "Android API 24 or later",
-  "sourceCommit": "44f27b896095b60d187e496133f45749b8381028",
-  "nativeCheckSourceCommit": "44f27b896095b60d187e496133f45749b8381028",
-  "compiledSourceCommit": "44f27b896095b60d187e496133f45749b8381028",
+  "sourceCommit": "792bd9c9fc55e6a0fc3b32f953600634c448f340",
+  "nativeCheckSourceCommit": "f5c713fa9fbac5fb84350931efd576656ba3929d",
+  "compiledSourceCommit": "792bd9c9fc55e6a0fc3b32f953600634c448f340",
   "edition": "tv",
   "package": "com.nhshajib.nodecast.tv",
   "architectures": [
@@ -19,13 +19,13 @@
   "minAndroidSdk": 24,
   "signing": "Private GlowTV release key; owner-pinned certificate verified",
   "signingCertificateSha256": "574b336bbb5343852e5c72612d2ed436c9bf4a9966fa8725bf4964a15d1b168c",
-  "versionCode": 10003,
+  "versionCode": 10005,
   "apk": "GlowTV-TV.apk",
-  "buildRun": 45614594754,
-  "compiledBuildRun": 45614594754,
-  "publishRun": 45716750863,
-  "nativeCheckRun": 45618141434,
-  "nativeFullCheckRun": 45618145461,
+  "buildRun": 45828787534,
+  "compiledBuildRun": 45828787534,
+  "publishRun": 45835686431,
+  "nativeCheckRun": 45832187315,
+  "nativeFullCheckRun": 45833336925,
   "verification": {
     "physicalDeviceTested": false,
     "physicalDeviceChecks": "Skipped by owner decision; release gated on CI",
@@ -51,12 +51,26 @@
       "Version history"
     ],
     "nativeVideoPixels": "passed",
+    "normalPlaybackNextAndPrevious": "passed",
+    "transparentCompiledSplashVariants": 5,
     "emulatorApi": 35,
     "typecheck": "passed",
-    "automatedTests": 187,
-    "designAndFullWorkflowChecks": "passed",
-    "scope": "Exact private-key-signed APK on Android API35 emulator. Physical devices and real providers were not tested.",
-    "remoteOnlyNavigation": "passed"
+    "automatedTests": 192,
+    "nativeDesignAndFullEditionJobs": "passed",
+    "fullWorkflowConclusion": "success",
+    "fullJobConclusion": "success",
+    "scope": "Exact private-key-signed APK tested on Android API35 emulator. Physical devices and real providers were not tested.",
+    "fullSuiteRenderer": "swiftshader_indirect",
+    "earlierRendererFailure": {
+      "run": 45832193493,
+      "renderer": "swangle",
+      "result": "Second episode had no visible decoded frame; emulator reported graphics-buffer errors. Same APK and unchanged full assertions passed with the alternate renderer."
+    },
+    "pauseResumeProof": {
+      "sameProcess": true,
+      "remoteSelect": true,
+      "dedicatedMediaKeys": true
+    }
   },
   "alternateDownloads": [
     {
@@ -69,5 +83,24 @@
       "sha256": "a8fb538f439f8f48d0b784fea093a208213a362de6ba269d2672ee7a7f03fa4c",
       "minimumOS": "Android API 24 or later"
     }
-  ]
+  ],
+  "nativeAppSourceCommit": "792bd9c9fc55e6a0fc3b32f953600634c448f340",
+  "nativeFullCheckSourceCommit": "f5c713fa9fbac5fb84350931efd576656ba3929d",
+  "nativeFullCheckJob": 139955567235,
+  "nativeFullCheckJobURL": "https://github.com/nhshajib/NodeCast/actions/runs/45833336925/job/139955567235",
+  "smallerTVDownload": {
+    "bytes": 73239157,
+    "sha256": "1546fccc5a0e6da48358d8fd955a19fe85fd606505b3503e9ad071295f08c157",
+    "architectures": [
+      "armeabi-v7a"
+    ],
+    "signingCertificateSha256": "574b336bbb5343852e5c72612d2ed436c9bf4a9966fa8725bf4964a15d1b168c",
+    "embeddedRuntimeVersion": "1.0.4",
+    "minimumOS": "Android API 24 or later",
+    "file": "GlowTV-TV-armeabi-v7a.apk",
+    "download": "https://github.com/nhshajib/NodeCast/releases/download/glowtv-android-v1.0.4/GlowTV-TV-armeabi-v7a.apk"
+  },
+  "nativeScreenshotRun": 45837260090,
+  "nativeScreenshotSourceCommit": "1c84d649a8ad8e44f546c1caf17316a18cdde835",
+  "nativeHomeScreenshotRun": 45832187315
 }

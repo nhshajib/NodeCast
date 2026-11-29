@@ -1,5 +1,16 @@
 # Android mobile version history
 
+## 1.0.4 — November 26, 2026
+
+- Clearer headings, consistent spacing and compact channel and Settings rows across phone, tablet and TV.
+- Poster actions sit below artwork. Series pages have one title and visible option states; larger phone text uses readable library rows.
+- Previous and Next live-channel controls on native and VLC playback, with dark surfaces that keep controls readable over bright video.
+- Aligned guide rows, clearer selected days and an explicit On now label.
+- Favorite-channel Home, pinned Live TV categories and pull to refresh with loading placeholders.
+- The supplied launch film replaces the old splash mark; existing playlists, backups, signing and navigation animations are retained.
+
+[Stable release](https://github.com/nhshajib/NodeCast/releases/tag/android-v1.0.4) · [Download details](DOWNLOADS.md)
+
 ## 1.0.3 · 2026-11-26 · Stable release
 
 - Removed the old native splash logo; the supplied launch film starts after the system handoff while fonts load alongside it.

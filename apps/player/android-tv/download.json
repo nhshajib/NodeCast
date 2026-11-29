@@ -1,20 +1,20 @@
 {
-  "assetId": 793455138,
+  "assetId": 796184664,
   "downloadCount": 1,
-  "version": "1.0.2",
-  "tag": "glowtv-v1.0.2",
-  "publishedAt": "2026-11-25T22:52:36Z",
-  "source": "https://github.com/nhshajib/NodeCast/releases/tag/glowtv-v1.0.2",
+  "version": "1.0.4",
+  "tag": "glowtv-android-v1.0.4",
+  "publishedAt": "2026-11-26T14:07:15Z",
+  "source": "https://github.com/nhshajib/NodeCast/releases/tag/glowtv-android-v1.0.4",
   "prerelease": false,
   "legacy": false,
   "file": "GlowTV-TV.apk",
-  "url": "https://github.com/nhshajib/NodeCast/releases/download/glowtv-v1.0.2/GlowTV-TV.apk",
-  "size": 240646927,
-  "sha256": "9617f1f4ff2e30e2f23b9d641210002940c264bc416a3121ea7ddd1b19a5ee26",
-  "checksumUrl": "https://github.com/nhshajib/NodeCast/releases/download/glowtv-v1.0.2/GlowTV-TV.apk.sha256",
+  "url": "https://github.com/nhshajib/NodeCast/releases/download/glowtv-android-v1.0.4/GlowTV-TV.apk",
+  "size": 240597887,
+  "sha256": "07d1a71ad507eff07808362bf7061837b580a1b82d8d518944f912fa8fb167ec",
+  "checksumUrl": "https://github.com/nhshajib/NodeCast/releases/download/glowtv-android-v1.0.4/GlowTV-TV.apk.sha256",
   "minimumOS": "Android API 24 or later",
-  "previousDownloadCount": 40,
-  "checkedAt": "2026-11-26T00:00:49.177Z",
+  "previousDownloadCount": 41,
+  "checkedAt": "2026-11-29T00:03:47.642Z",
   "edition": "tv",
   "features": [
     {
@@ -43,11 +43,11 @@
     }
   ],
   "changes": [
-    "Animated loading placeholders respect reduced motion; refresh stays available through the remote toolbar.",
-    "Favorite Live TV categories stay at the start of the category list, separately for each playlist, and transfer with encrypted backups.",
-    "Home features an available favorite live channel; without one, it shows a greeting.",
-    "Centered playback controls, a bottom timeline and quieter actions preserve the existing player engines.",
-    "Public-IP/connection screens and lookups removed; older settings and backups remain readable.",
-    "Four-second portrait and landscape launch films, with decoded-frame handoff and still-image fallbacks."
+    "Clearer headings, consistent spacing and compact channel and Settings rows across phone, tablet and TV.",
+    "Poster actions sit below artwork. Series pages have one title and visible option states; larger phone text uses readable library rows.",
+    "Previous and Next live-channel controls on native and VLC playback, with dark surfaces that keep controls readable over bright video.",
+    "Aligned guide rows, clearer selected days and an explicit On now label.",
+    "A shorter favorite-channel hero with aligned actions, more room around focus rings, and a guide that opens from the saved catalogue in Settings.",
+    "The supplied launch film replaces the old splash mark; existing playlists, backups, signing and navigation animations are retained."
   ]
 }

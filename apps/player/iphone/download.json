@@ -1,25 +1,25 @@
 {
-  "assetId": 784484401,
-  "downloadCount": 1,
-  "version": "1.0.1",
-  "tag": "ios-v1.0.1",
-  "publishedAt": "2026-11-23T20:45:44Z",
-  "source": "https://github.com/nhshajib/NodeCast/releases/tag/ios-v1.0.1",
+  "assetId": 806447243,
+  "downloadCount": 0,
+  "version": "1.0.4",
+  "tag": "ios-v1.0.4",
+  "publishedAt": "2026-11-29T00:02:15Z",
+  "source": "https://github.com/nhshajib/NodeCast/releases/tag/ios-v1.0.4",
   "prerelease": false,
   "legacy": false,
-  "file": "GlowTV-1.0.1-unsigned.ipa",
-  "url": "https://github.com/nhshajib/NodeCast/releases/download/ios-v1.0.1/GlowTV-1.0.1-unsigned.ipa",
-  "size": 32547539,
-  "sha256": "7682eb70b98194f52b98ad016e6f51d26ecbdca4f2216fe8edee395ba4d14f2a",
-  "checksumUrl": "https://github.com/nhshajib/NodeCast/releases/download/ios-v1.0.1/SHA256SUMS.txt",
+  "file": "GlowTV-1.0.4-unsigned.ipa",
+  "url": "https://github.com/nhshajib/NodeCast/releases/download/ios-v1.0.4/GlowTV-1.0.4-unsigned.ipa",
+  "size": 33034285,
+  "sha256": "d245997a59327870bfd35134f72aab08a8bc10e0c77c5617b23bc0def147ac55",
+  "checksumUrl": "https://github.com/nhshajib/NodeCast/releases/download/ios-v1.0.4/SHA256SUMS.txt",
   "minimumOS": "iOS 16.4 or later",
-  "previousDownloadCount": 39,
-  "checkedAt": "2026-11-26T00:00:49.177Z",
+  "previousDownloadCount": 40,
+  "checkedAt": "2026-11-29T00:03:47.642Z",
   "edition": "ios",
   "features": [
     {
       "title": "Your playlists, together",
-      "description": "Paste your provider’s details to fill the form, or connect with Xtream Codes, an M3U link or a local playlist file. Keep multiple profiles on your device."
+      "description": "Paste your provider’s details to fill the form, or connect with Xtream Codes, an M3U link or a local playlist file. Keep multiple profiles on your device. Pull to refresh Home or a library without leaving the screen."
     },
     {
       "title": "A full TV guide",
@@ -30,8 +30,8 @@
       "description": "Browse your provider’s library, choose seasons and continue with the next episode."
     },
     {
-      "title": "Favorites, lists and history",
-      "description": "Save channels, build your own lists, hide titles you never watch and resume where you left off."
+      "title": "Your favorites first",
+      "description": "Keep a favorite live channel on Home, pin Live TV categories, build lists and resume recent viewing."
     },
     {
       "title": "Built for iPhone and iPad",
@@ -43,9 +43,11 @@
     }
   ],
   "changes": [
-    "Streams that never start show a clear card with Retry, Try other player and Next channel, instead of spinning forever.",
-    "Channels listed under several categories now appear in each of them, and empty categories read \"Other\".",
-    "Clearer messages for missing streams (404) and region-blocked channels.",
-    "Existing playlists, profiles, signing and identifiers are retained."
+    "Clearer headings, consistent spacing and compact channel and Settings rows across phone, tablet and TV.",
+    "Poster actions sit below artwork. Series pages have one title and visible option states; larger phone text uses readable library rows.",
+    "Previous and Next live-channel controls on native and VLC playback, with dark surfaces that keep controls readable over bright video.",
+    "Aligned guide rows, clearer selected days and an explicit On now label.",
+    "Favorite-channel Home, pinned Live TV categories and pull to refresh with loading placeholders.",
+    "The supplied launch film replaces the old splash mark; existing playlists, backups, signing and navigation animations are retained."
   ]
 }

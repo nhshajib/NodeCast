@@ -25,7 +25,9 @@
   "androidApi": "35",
   "emulatorGpu": "swangle",
   "scope": "Android emulator; physical Fire TV and iPhone hardware are separate checks.",
-  "workflow": "https://github.com/nhshajib/NodeCast/actions/runs/45618141434",
-  "source": "44f27b896095b60d187e496133f45749b8381028",
-  "buildWorkflow": "https://github.com/nhshajib/NodeCast/actions/runs/45614594754"
+  "workflow": "https://github.com/nhshajib/NodeCast/actions/runs/45837260090",
+  "source": "792bd9c9fc55e6a0fc3b32f953600634c448f340",
+  "appVersion": "1.0.4",
+  "captureSource": "1c84d649a8ad8e44f546c1caf17316a18cdde835",
+  "buildWorkflow": "https://github.com/nhshajib/NodeCast/actions/runs/45828787534"
 }
