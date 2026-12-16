@@ -1,17 +1,18 @@
 import {Text} from './Typography';
+import {initialTimelineOffset} from './timelineOffset';
 import Pressable,{isTVBuild} from './FocusPressable';
 import React,{useEffect,useRef} from 'react';
 import {Alert,ScrollView,View,useWindowDimensions} from 'react-native';
 import type {GuideProgramme} from './xmltv';
 import {Icon,colors,u} from './ui';
 export const guideRowHeight=(fontScale:number)=>Math.ceil(72*Math.max(1,fontScale)/8)*8;
-export type TimelineGroup={offset:number;views:Map<string,React.ComponentRef<typeof ScrollView>>;move:(id:string,x:number)=>void};
-export function timelineGroup():TimelineGroup {const group:TimelineGroup={offset:0,views:new Map(),move(id,x){if(Math.abs(group.offset-x)<1)return;group.offset=x;for(const [key,view]of group.views)if(key!==id)view.scrollTo({x,animated:false});}};return group;}
+export type TimelineGroup={initialized:boolean;offset:number;views:Map<string,React.ComponentRef<typeof ScrollView>>;move:(id:string,x:number)=>void};
+export function timelineGroup():TimelineGroup {const group:TimelineGroup={initialized:false,offset:0,views:new Map(),move(id,x){if(Math.abs(group.offset-x)<1)return;group.initialized=true;group.offset=x;for(const [key,view]of group.views)if(key!==id)view.scrollTo({x,animated:false});}};return group;}
 export default function GuideTimeline({id,channelName,programmes,from,group,onWatch,onProgramme,catchupAvailable,showTimes=true,onFocusProgramme}:{id:string;channelName?:string;programmes:GuideProgramme[];from:number;group:TimelineGroup;onWatch:()=>void;onProgramme?:(p:GuideProgramme)=>void;catchupAvailable?:(p:GuideProgramme)=>boolean;showTimes?:boolean;onFocusProgramme?:(p:GuideProgramme)=>void}){
  const {fontScale}=useWindowDimensions();
  const cellHeight=guideRowHeight(fontScale);
  const rulerHeight=Math.ceil(24*Math.min(1.4,Math.max(1,fontScale))/8)*8;
- const ref=useRef<React.ComponentRef<typeof ScrollView>|null>(null);useEffect(()=>{if(ref.current){group.views.set(id,ref.current);const first=programmes.length?Math.max(0,Math.floor((Math.min(...programmes.map(p=>p.start))-from)/1800000)*170):0;ref.current.scrollTo({x:group.offset,animated:false})}return()=>{group.views.delete(id)}},[group,id]);
+ const ref=useRef<React.ComponentRef<typeof ScrollView>|null>(null);useEffect(()=>{if(ref.current){group.views.set(id,ref.current);const initial=initialTimelineOffset(group,programmes,from);if(initial!==null)group.move(id,initial);ref.current.scrollTo({x:group.offset,animated:false})}return()=>{group.views.delete(id)}},[group,id,programmes,from]);
  const time=(value:number)=>new Date(value).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
  return <ScrollView ref={ref} horizontal showsHorizontalScrollIndicator={showTimes} onScroll={event=>group.move(id,event.nativeEvent.contentOffset.x)} scrollEventThrottle={50}><View style={{width:4080+160,minHeight:cellHeight+(showTimes?rulerHeight:0)}}>
  {showTimes&&Array.from({length:24},(_,index)=><Text maxFontSizeMultiplier={1.4} key={index} style={[u.small,{position:'absolute',left:index*170,top:0,width:160,fontSize:isTVBuild?14:12}]}>{time(from+index*1800000)}</Text>)}
