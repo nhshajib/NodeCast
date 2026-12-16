@@ -27,3 +27,13 @@ Browser captures cover 22 viewport/theme cases and each case opens the provider 
 | Builds | Web configurations | Pass | Three exports | Native builds/simulators | Partial |
 
 Detailed causes and files are in BUG_FIXES.md. Measurements are in PERFORMANCE_REPORT.md. Device status is in DEVICE_TEST_MATRIX.md. The mobile-agent preparation is in verification/glowtv/mobile-agent-testers/README.md. No paid model testing was started.
+
+## 1.0.5 follow-up
+
+Build 10006 uses source 595db5692ba7bf349ead021d14fcef9a09512871. Follow-up fixes cover guide source validation, cancelled guide refresh state, full timeline windows, duplicate XMLTV/Xtream slots, backup list unions and unrelated update targets, list-only section hydration, explicit episode refresh, TV cross-section search and player channel scope.
+
+203 app tests and 28 Python tooling tests pass. TypeScript, both guards and shared/Android/TV web exports pass. Browser integration walkthroughs pass on iPhone-style, Android-style, iPad and TV exports, covering all seven settings destinations, guide source/parsed schedule, series, search, movies, decoded demo playback, Next/Previous channel and player options. All four report no page errors. See verification/glowtv/production-qa-1.0.5/default/checks.json and the adjacent screenshots. This is browser evidence and does not establish native D-pad or hardware behavior.
+
+Native build and audit runs were started on the review branch. Android phone/TV run is https://github.com/nhshajib/NodeCast/actions/runs/49691380372 and iPhone/iPad run is https://github.com/nhshajib/NodeCast/actions/runs/49691400353. Their final results will be recorded before publication.
+
+A later test-only change adds failure-injection coverage of the catalogue fallback queue. It fails against baseline b11d164 with a deadlock timeout and passes against the compiled runtime source. The complete reviewed test suite now passes 204/204. Test sources differ from the native build commit by this additional regression test only. Navigation validation run 49692717057 passed against the compiled source.

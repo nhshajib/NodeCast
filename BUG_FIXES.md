@@ -26,3 +26,15 @@ Baseline b11d16487a78ed717a328f893d71b6b2b897f8b3. Changes are on codex/glowtv-p
 | Medium | Provider preview leaks credentials | Remove URL userinfo/hash and redact signature/session keys | providerPaste.ts |
 
 Regression coverage added for M3U signed URLs, fragments, query suffixes, uppercase and encoded names, relative paths, extensionless streams, malformed/duplicate/mixed playlists at 1k–100k, multi-category restrictions, removed recents, invalid logo encodings, stale mappings, distinct M3U backup accounts and retried schema initialization. Profile and player UI changes need additional native integration tests.
+
+## Additional fixes for 1.0.5
+
+- FullGuide now validates a downloaded guide before saving a new source and stays in settings when validation fails. Cancelled guide work clears its busy state.
+- Guide storage returns full non-search timeline windows, uses a Set for channel membership, and retries later writes after failure through the existing queue.
+- XMLTV and Xtream parsing collapse repeated slots while preserving distinct channels and both daylight-saving repeated hours.
+- Backup Update unions same-list items, preserves absent optional settings and restrictions, rejects list-limit overflow instead of truncating and rejects unrelated target profiles.
+- Saved lists cause the required library sections to load on phone and TV. Explicit episode refresh drops the in-memory episode snapshot.
+- TV search loads all required sections, and the player channel picker uses the same channel scope as zapping.
+- Pausing VLC clears the first-frame watchdog until playback resumes.
+
+Regression suite now has 203 tests. New tests verify list-union preservation and limits, unrelated backup targets and XMLTV duplicates with DST repeated hours. UI callback changes additionally have full browser walkthrough coverage and await native runs.
