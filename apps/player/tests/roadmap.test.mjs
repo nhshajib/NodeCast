@@ -23,3 +23,10 @@ test('gzip XMLTV survives a split gzip header and reports redacted failures',asy
 test('legacy episode history without an access group fails closed when family restrictions exist',()=>{assert.equal(contentAllowed({restrictedGroups:['Drama']},{id:'episode:1',kind:'series',group:'Season 1'},false),false);assert.equal(contentAllowed({restrictedGroups:['Drama']},{id:'episode:1',kind:'series',group:'Season 1',accessGroup:'Kids'},false),true)});
 
 test('standard XMLTV external DTD declaration is ignored without fetching external resources',()=>{const parser=new XMLTVParser(now);parser.write(xml.replace('<tv>','<!DOCTYPE tv SYSTEM "https://untrusted.example/xmltv.dtd"><tv>'));assert.equal(parser.finish().programmes.length,1)});
+
+test('XMLTV duplicates collapse while distinct channels and repeated DST hours survive',()=>{
+ const slot=(ch,zone)=>`<programme channel="${ch}" start="20261025013000 ${zone}" stop="20261025014500 ${zone}"><title>Night</title></programme>`;
+ const parser=new XMLTVParser(Date.UTC(2026,9,25,1));
+ parser.write('<tv>'+slot('a','+0100').repeat(2)+slot('a','+0000')+slot('b','+0000')+'</tv>');
+ const rows=parser.finish().programmes;assert.equal(rows.length,3);assert.equal(rows[1].start-rows[0].start,3600000);assert.equal(rows[2].channel,'b');
+});

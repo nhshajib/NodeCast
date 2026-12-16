@@ -74,9 +74,10 @@ export function previewImport(backup:Backup,current:Vault):ImportPreviewRow[]{
 }
 /** Imported settings win; favorites, lists and hidden titles are combined so nothing on this device is lost. */
 export function mergeProfile(target:Profile,incoming:Profile):Profile{
- const lists=[...(target.lists||[])];for(const list of incoming.lists||[]){const at=lists.findIndex(l=>l.id===list.id);if(at>=0)lists[at]=list;else lists.push(list);}
+ const lists=[...(target.lists||[])];for(const list of incoming.lists||[]){const at=lists.findIndex(l=>l.id===list.id);if(at>=0)lists[at]={...list,items:[...new Set([...lists[at].items,...list.items])]};else lists.push(list);}
  const union=(a:string[]=[],b:string[]=[])=>[...new Set([...a,...b])];
- return{...target,...incoming,id:target.id,createdAt:target.createdAt,favorites:union(target.favorites,incoming.favorites),...(lists.length?{lists:lists.slice(0,50)}:{}),...(target.hiddenItems||incoming.hiddenItems?{hiddenItems:union(target.hiddenItems,incoming.hiddenItems)}:{})};
+ const defined=Object.fromEntries(Object.entries(incoming).filter(([,value])=>value!==undefined));
+ return{...target,...defined,id:target.id,createdAt:target.createdAt,favorites:union(target.favorites,incoming.favorites),restrictedGroups:union(target.restrictedGroups,incoming.restrictedGroups),...(lists.length?{lists:validateLists(lists)}:{}),...(target.hiddenItems||incoming.hiddenItems?{hiddenItems:union(target.hiddenItems,incoming.hiddenItems)}:{})};
 }
 export type ChoicePlan=TransferPlan&{updated:string[]};
 /**
@@ -89,6 +90,7 @@ export function planImportWithChoices(backup:Backup,current:Vault,currentPIN:Fam
  for(const row of preview){const choice=choices[row.sourceId];if(row.needsChoice&&!choice)throw new Error(`Choose whether to add or update “${row.name}”.`);if(choice?.action==='update'&&!current.profiles.some(p=>p.id===choice.targetId))throw new Error('The profile to update no longer exists.');}
  const updates=b.vault.profiles.filter(p=>choices[p.id]?.action==='update');const targets=updates.map(p=>(choices[p.id] as {targetId:string}).targetId);
  if(new Set(targets).size!==targets.length)throw new Error('Two imported profiles can’t update the same profile.');
+ for(const row of preview){const choice=choices[row.sourceId];if(choice?.action==='update'&&!row.matches.some(match=>match.id===choice.targetId))throw new Error('The selected profile belongs to a different provider. Choose Add instead.');}
  const adds=b.vault.profiles.filter(p=>choices[p.id]?.action!=='update');
  const merged:Vault={...current,profiles:current.profiles.map(p=>{const at=targets.indexOf(p.id);return at>=0?mergeProfile(p,{...updates[at],provider:{...updates[at].provider,name:p.provider.name}}):p;})};
  const preferences={...b.preferences,onboarded:true,player:android&&b.preferences.player==='infuse'?'internal' as const:b.preferences.player};

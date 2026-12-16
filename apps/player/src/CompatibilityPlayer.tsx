@@ -179,7 +179,7 @@ export default function CompatibilityPlayer({ item, onProgress, onClose, onExter
   const callbacks=useRef({onPlaying,onError,markFrame});callbacks.current={onPlaying,onError,markFrame};
   const nativeEvents=useMemo(()=>({
     onPlaying:()=>callbacks.current.onPlaying(),
-    onPaused:()=>{if(alive.current){setStatus('paused');save(true)}},
+    onPaused:()=>{if(alive.current){clearStall();setStatus('paused');save(true)}},
     onEncounteredError:(event:{message:string})=>callbacks.current.onError(event.message),
     onTimeChanged:(event:Time)=>{if((event?.value||0)>0)callbacks.current.markFrame();save()},
     onFirstPlay:()=>callbacks.current.markFrame(),
