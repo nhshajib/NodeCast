@@ -1,0 +1,200 @@
+[
+  {
+    "edition": "phone",
+    "width": 320,
+    "height": 568,
+    "theme": "light",
+    "readySeconds": 1.606178055999976,
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "edition": "phone",
+    "width": 320,
+    "height": 568,
+    "theme": "dark",
+    "readySeconds": 1.3836185469999691,
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "edition": "phone",
+    "width": 375,
+    "height": 667,
+    "theme": "light",
+    "readySeconds": 1.2951753120000262,
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "edition": "phone",
+    "width": 375,
+    "height": 667,
+    "theme": "dark",
+    "readySeconds": 1.2210017999999536,
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "edition": "phone",
+    "width": 390,
+    "height": 844,
+    "theme": "light",
+    "readySeconds": 1.2499522269999943,
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "edition": "phone",
+    "width": 390,
+    "height": 844,
+    "theme": "dark",
+    "readySeconds": 1.2269112870000072,
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "edition": "phone",
+    "width": 430,
+    "height": 932,
+    "theme": "light",
+    "readySeconds": 1.3455020739999668,
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "edition": "phone",
+    "width": 430,
+    "height": 932,
+    "theme": "dark",
+    "readySeconds": 1.4719517780000047,
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "edition": "phone",
+    "width": 1032,
+    "height": 1376,
+    "theme": "light",
+    "readySeconds": 1.933024028000034,
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "edition": "phone",
+    "width": 1032,
+    "height": 1376,
+    "theme": "dark",
+    "readySeconds": 1.3587423390000026,
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "edition": "phone",
+    "width": 1376,
+    "height": 1032,
+    "theme": "light",
+    "readySeconds": 1.3085253529999932,
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "edition": "phone",
+    "width": 1376,
+    "height": 1032,
+    "theme": "dark",
+    "readySeconds": 1.833708993000016,
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "edition": "android",
+    "width": 412,
+    "height": 915,
+    "theme": "light",
+    "readySeconds": 1.347095835999994,
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "edition": "android",
+    "width": 412,
+    "height": 915,
+    "theme": "dark",
+    "readySeconds": 1.3301278639999623,
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "edition": "android",
+    "width": 800,
+    "height": 1280,
+    "theme": "light",
+    "readySeconds": 1.8796498510000106,
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "edition": "android",
+    "width": 800,
+    "height": 1280,
+    "theme": "dark",
+    "readySeconds": 1.496076420999998,
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "edition": "tv",
+    "width": 1280,
+    "height": 720,
+    "theme": "light",
+    "readySeconds": 1.8204259379999712,
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "edition": "tv",
+    "width": 1280,
+    "height": 720,
+    "theme": "dark",
+    "readySeconds": 2.1438301459999707,
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "edition": "tv",
+    "width": 1920,
+    "height": 1080,
+    "theme": "light",
+    "readySeconds": 1.6708302519999734,
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "edition": "tv",
+    "width": 1920,
+    "height": 1080,
+    "theme": "dark",
+    "readySeconds": 1.6757684420000487,
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "edition": "tv",
+    "width": 3840,
+    "height": 2160,
+    "theme": "light",
+    "readySeconds": 1.665936380000062,
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "edition": "tv",
+    "width": 3840,
+    "height": 2160,
+    "theme": "dark",
+    "readySeconds": 1.5588717360000146,
+    "errors": [],
+    "overflow": false
+  }
+]

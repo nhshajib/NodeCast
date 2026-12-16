@@ -1,0 +1,32 @@
+Starting Metro Bundler
+
+Web Bundled 2041ms index.ts (661 modules)
+
+› Assets (12):
+assets/brand/glowtv-mark.29c1a712798cb8b0cbb823e3eefe5904.png (41KB)
+assets/fonts/InstrumentSans-400.600159ed2fed63abc41dbf306d75262b.ttf (69KB)
+assets/fonts/InstrumentSans-500.aaa086690d339c2ced39606fa6bfbf96.ttf (69KB)
+assets/fonts/InstrumentSans-600.d990a05612e871120189db0fc69fd801.ttf (69KB)
+assets/fonts/Newsreader-500.e146a11c8bfab31626a2877f96156836.ttf (119KB)
+assets/launch/glowtv-launch-landscape-first.0fa0e36d1f633275746b76286b20c816.png (9.5KB)
+assets/launch/glowtv-launch-landscape-still.2b5621e4c1e21b45ade74d99b8e35a49.png (61KB)
+assets/launch/glowtv-launch-landscape.bc102437208850667f55c0f3042f4782.mp4 (204KB)
+assets/launch/glowtv-launch-portrait-first.099d0c7532c721e2580761763d4e912f.png (11KB)
+assets/launch/glowtv-launch-portrait-still.502cea9ab6d522d2377b4fc11c56cb8e.png (63KB)
+assets/launch/glowtv-launch-portrait.699c87a6e0f75eca6cc7363966f5a53d.mp4 (203KB)
+node_modules/expo-sqlite/web/wa-sqlite/wa-sqlite.5e61fe84c4a4f49e0b1a33661b45c791.wasm (641KB)
+
+› web bundles (6):
+_expo/static/js/web/Crypto-2a7c815e5eb9e38bebe0f4e2b6425b16.js (10KB)
+_expo/static/js/web/index-a958b9d2cb68be1affec09cd4ef7c93c.js (25KB)
+_expo/static/js/web/index-b053a4191c5ccffe9a0cd028bb960ba7.js (2.1KB)
+_expo/static/js/web/index-bffe911c32c78012805e76bdc44b7158.js (54KB)
+_expo/static/js/web/index-f10828d10e56fbf8df428229e136bb74.js (1.2MB)
+_expo/static/js/web/worker-f3af593d0b9ab80d504414498e67b4b4.js (137KB)
+
+› Files (3):
+favicon.ico (15KB)
+index.html (1.2KB)
+metadata.json (49B)
+
+Exported: /tmp/glowtv-tv-web

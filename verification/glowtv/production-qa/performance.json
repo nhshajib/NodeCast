@@ -1,0 +1,43 @@
+{
+  "runtime": "v24.22.3",
+  "playlist": [
+    {
+      "count": 1000,
+      "beforeMovies": 0,
+      "beforeMs": 12.218767000000014,
+      "afterMovies": 1000,
+      "afterMs": 15.456237999999985
+    },
+    {
+      "count": 10000,
+      "beforeMovies": 0,
+      "beforeMs": 66.15882900000003,
+      "afterMovies": 10000,
+      "afterMs": 65.9373159999999
+    },
+    {
+      "count": 50000,
+      "beforeMovies": 0,
+      "beforeMs": 336.4094610000002,
+      "afterMovies": 50000,
+      "afterMs": 230.97308299999986
+    },
+    {
+      "count": 100000,
+      "beforeMovies": 0,
+      "beforeMs": 360.5737079999999,
+      "afterMovies": 100000,
+      "afterMs": 398.6482539999997
+    }
+  ],
+  "guide": [
+    {
+      "name": "before",
+      "medianMs": 125.14812100000017
+    },
+    {
+      "name": "after",
+      "medianMs": 2.2961530000002313
+    }
+  ]
+}
