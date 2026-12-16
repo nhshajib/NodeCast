@@ -149,7 +149,7 @@ export default function CompatibilityPlayer({ item, onProgress, onClose, onExter
   }, [urls]);
   const failed = recovery?.mode === 'failed';
   const blocked = failed || stalled;
-  const waiting = !frame && !blocked;
+  const waiting = status !== 'paused' && !frame && !blocked;
   const failureKind = failed ? recovery!.kind : 'stalled';
   // Bring the controls up with focus on Retry as soon as a stream fails or stalls.
   useEffect(() => { if (blocked) chrome.show(); }, [blocked]);
@@ -163,7 +163,7 @@ export default function CompatibilityPlayer({ item, onProgress, onClose, onExter
   async function toggle() {
     try {
       if (status === 'playing') await player.current?.pause();
-      else { setStatus('loading'); armTimeout(); await player.current?.play(); }
+      else { setStatus('loading'); armTimeout(); if (!frameSeen.current) armStall(); await player.current?.play(); }
     } catch { onError('Playback failed'); }
   }
   function retry() {

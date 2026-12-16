@@ -69,3 +69,8 @@ test('empty guide rows explain why', () => {
   assert.equal(guideRowState({ matched: true, programmes: 0, from: now, now, failed: true }), 'download-failed');
   assert.equal(guideRowState({ matched: true, programmes: 4, from: now, now, failed: true }), 'ok');
 });
+
+test('a removed manual guide mapping is reported unresolved',()=>{
+ const item=ch(1,'Sky News','sky.news');
+ assert.deepEqual(guideHealth([item],{url:'',mapping:{[item.id]:'deleted'}},guide).unmatched,[item]);
+});

@@ -35,11 +35,11 @@ export function matchTrack<T extends { language?: string | null; label?: string 
 export type ChannelAccess = { restricted?: string[]; unlocked?: boolean; hidden?: string[] };
 export function previousChannel(history: ViewingEntry[], currentId: string, catalogue: Media[], { restricted = [], unlocked = false, hidden = [] }: ChannelAccess = {}): Media | null {
   const byId = new Map(catalogue.map(item => [item.id, item]));
-  const recent = history.filter(entry => entry.item.kind === 'live' && entry.item.id !== currentId).sort((a, b) => Date.parse(b.lastPlayedAt) - Date.parse(a.lastPlayedAt));
+  const recent = history.filter(entry => !entry.hiddenFromRecents && entry.item.kind === 'live' && entry.item.id !== currentId).sort((a, b) => Date.parse(b.lastPlayedAt) - Date.parse(a.lastPlayedAt));
   for (const entry of recent) {
     const item = byId.get(entry.item.id);
     if (!item || hidden.includes(item.id)) continue;
-    if (!unlocked && (matchesAny(item.group, restricted) || (!!item.accessGroup && restricted.includes(item.accessGroup)))) continue;
+    if (!unlocked && (matchesAny(item.group, restricted) || (!!item.accessGroup && matchesAny(item.accessGroup,restricted)))) continue;
     return item;
   }
   return null;
@@ -48,12 +48,12 @@ export function previousChannel(history: ViewingEntry[], currentId: string, cata
 export function recentChannelPicker(history: ViewingEntry[], currentId: string, catalogue: Media[], options: ChannelAccess = {}, limit = 8): Media[] {
   const result: Media[] = [], byId=new Map(catalogue.map(item=>[item.id,item]));
   const hidden=new Set(options.hidden||[]),seen=new Set<string>([currentId]);
-  const recent=history.filter(entry=>entry.item.kind==='live').sort((a,b)=>Date.parse(b.lastPlayedAt)-Date.parse(a.lastPlayedAt));
+  const recent=history.filter(entry=>!entry.hiddenFromRecents&&entry.item.kind==='live').sort((a,b)=>Date.parse(b.lastPlayedAt)-Date.parse(a.lastPlayedAt));
   for(const entry of recent){
    if(result.length>=limit)break;
    if(seen.has(entry.item.id)||hidden.has(entry.item.id))continue;
    const item=byId.get(entry.item.id);if(!item)continue;
-   if(!options.unlocked&&(matchesAny(item.group,options.restricted||[])||!!item.accessGroup&&options.restricted?.includes(item.accessGroup)))continue;
+   if(!options.unlocked&&(matchesAny(item.group,options.restricted||[])||!!item.accessGroup&&matchesAny(item.accessGroup,options.restricted||[])))continue;
    seen.add(item.id);result.push(item);
   }
   return result;

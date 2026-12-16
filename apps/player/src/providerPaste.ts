@@ -37,7 +37,8 @@ export const maskSecret = (value: string) => !value ? '' : value.length <= 2 ? '
 export function maskAddress(address: string) {
   try {
     const url = new URL(address);
-    for (const key of [...url.searchParams.keys()]) if (/user|pass|token|key|auth/i.test(key)) url.searchParams.set(key, '••••');
+    url.username = ''; url.password = ''; url.hash = '';
+    for (const key of [...url.searchParams.keys()]) if (/user|pass|pwd|token|key|auth|sig|session|secret/i.test(key)) url.searchParams.set(key, '••••');
     return url.href.replace(/%E2%80%A2/g, '•');
-  } catch { return address; }
+  } catch { return 'Invalid provider address'; }
 }

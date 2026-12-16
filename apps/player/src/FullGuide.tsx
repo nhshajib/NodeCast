@@ -57,7 +57,8 @@ export default function FullGuide({profile,channels,onPlay,onSave,onAuthorize,in
  // Manual choice, then exact EPG ID, then a unique exact name. Fuzzy names are only suggestions.
  const mapped=(item:Media)=>features.guideRepair?resolveGuideId(item,profile.guide,index,nameCounts)?.guideId||'':profile.guide?.mapping?.[item.id]||item.epgId||'';
  const ids=(search.trim()?live:visible).map(mapped).filter(id=>known.has(id));
- const matchingChannels=search.trim()?live.filter(item=>rows.some(row=>row.channel===mapped(item))):live;
+ const matchingIds=useMemo(()=>new Set(rows.map(row=>row.channel)),[rows]);
+ const matchingChannels=search.trim()?live.filter(item=>matchingIds.has(mapped(item))):live;
  const displayed=search.trim()?matchingChannels.slice(page*100,page*100+100):visible;
  useEffect(()=>{if(!screenFocused)return;let alive=true;void guideMetadata(profile.id).then(data=>{if(alive){setGuideChannels(data?.channels||[]);setUpdated(data?.updatedAt||null);if(profile.guide?.url&&((!data&&revision===0)||(data&&Date.now()-data.updatedAt>6*3600000))&&!request.current)void refresh();}}).catch(()=>{if(alive)setError('Could not read saved guide data. Try Refresh guide.')});return()=>{alive=false;request.current?.abort()}},[profile.id,revision,screenFocused]);
  const idKey=ids.join('\u0000');

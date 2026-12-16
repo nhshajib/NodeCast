@@ -70,3 +70,9 @@ test('without choices, import behaves exactly as before (adds copies)', () => {
   assert.equal(mergeProfile(current().profiles[0], { ...current().profiles[0], favorites: ['live:9'] }).favorites.length, 1);
   assert.equal(localM3U.kind, 'm3u');
 });
+
+test('M3U accounts on a shared endpoint are never suggested as the same profile',async()=>{
+ const {originKey}=await import('../src/backupModel.ts');
+ const p=address=>({provider:{kind:'m3u',address,username:'',password:''}});
+ assert.notEqual(originKey(p('https://fixture.invalid/get.php?token=one')),originKey(p('https://fixture.invalid/get.php?token=two')));
+});

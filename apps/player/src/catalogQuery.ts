@@ -49,7 +49,7 @@ export function rankOf(row: Pick<MediaSummary, 'name'>, terms: string[]) {
   if (terms.every(term => words.some(word => word.startsWith(term)))) return 2;
   return 3;
 }
-const blocked = (row: QueryRow, q: CatalogQuery) => !q.unlocked && !!q.restrictedGroups?.length && (matchesAny(row.group, q.restrictedGroups) || (!!row.accessGroup && q.restrictedGroups.includes(row.accessGroup)));
+const blocked = (row: QueryRow, q: CatalogQuery) => !q.unlocked && !!q.restrictedGroups?.length && (matchesAny(row.group, q.restrictedGroups) || (!!row.accessGroup && matchesAny(row.accessGroup,q.restrictedGroups)));
 
 export function encodeCursor(snapshotId: string, offset: number) { return `${snapshotId}~${offset}`; }
 export function decodeCursor(cursor: string | null | undefined, snapshotId: string) {

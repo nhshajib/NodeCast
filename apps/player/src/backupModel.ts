@@ -61,7 +61,7 @@ export type ImportPreviewRow={sourceId:string;name:string;kind:'xtream'|'m3u';se
 /** Same provider origin: kind, server address and username. Local playlist files never match automatically. */
 export function originKey(profile:Profile){
  if(profile.provider.localText!==undefined)return null;
- try{const url=new URL(profile.provider.address);return `${profile.provider.kind}|${url.protocol}//${url.host.toLowerCase()}${url.pathname.replace(/\/+$/,'')}|${profile.provider.username.trim().toLowerCase()}`;}catch{return null}
+ try{const url=new URL(profile.provider.address);if(profile.provider.kind==='m3u')return JSON.stringify([profile.provider.kind,url.href,profile.provider.username,profile.provider.password,Object.entries(profile.provider.headers||{}).sort()]);return `${profile.provider.kind}|${url.protocol}//${url.host.toLowerCase()}${url.pathname.replace(/\/+$/,'')}|${profile.provider.username.trim().toLowerCase()}`;}catch{return null}
 }
 const serverLabel=(profile:Profile)=>{if(profile.provider.localText!==undefined)return 'Playlist file';try{return new URL(profile.provider.address).host}catch{return 'Unknown server'}};
 /** One row per imported profile. A single explicit match suggests Update; several matches need the user to choose. */

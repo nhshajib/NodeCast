@@ -11,7 +11,7 @@ export default function GuideTimeline({id,channelName,programmes,from,group,onWa
  const {fontScale}=useWindowDimensions();
  const cellHeight=guideRowHeight(fontScale);
  const rulerHeight=Math.ceil(24*Math.min(1.4,Math.max(1,fontScale))/8)*8;
- const ref=useRef<React.ComponentRef<typeof ScrollView>|null>(null);useEffect(()=>{if(ref.current){group.views.set(id,ref.current);const first=programmes.length?Math.max(0,Math.floor((Math.min(...programmes.map(p=>p.start))-from)/1800000)*170):0;ref.current.scrollTo({x:group.offset||first,animated:false})}return()=>{group.views.delete(id)}},[group,id]);
+ const ref=useRef<React.ComponentRef<typeof ScrollView>|null>(null);useEffect(()=>{if(ref.current){group.views.set(id,ref.current);const first=programmes.length?Math.max(0,Math.floor((Math.min(...programmes.map(p=>p.start))-from)/1800000)*170):0;ref.current.scrollTo({x:group.offset,animated:false})}return()=>{group.views.delete(id)}},[group,id]);
  const time=(value:number)=>new Date(value).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
  return <ScrollView ref={ref} horizontal showsHorizontalScrollIndicator={showTimes} onScroll={event=>group.move(id,event.nativeEvent.contentOffset.x)} scrollEventThrottle={50}><View style={{width:4080+160,minHeight:cellHeight+(showTimes?rulerHeight:0)}}>
  {showTimes&&Array.from({length:24},(_,index)=><Text maxFontSizeMultiplier={1.4} key={index} style={[u.small,{position:'absolute',left:index*170,top:0,width:160,fontSize:isTVBuild?14:12}]}>{time(from+index*1800000)}</Text>)}

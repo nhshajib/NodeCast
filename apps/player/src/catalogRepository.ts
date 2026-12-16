@@ -103,7 +103,7 @@ export class SQLiteCatalogStore implements CatalogStore {
       try { await database.execAsync(`CREATE VIRTUAL TABLE IF NOT EXISTS catalog_fts USING fts5(search, profile UNINDEXED, section UNINDEXED, id UNINDEXED, tokenize='trigram');`); return true; }
       catch { return false; }
     })();
-    const fts = await this.ready;
+    const fts = await this.ready.catch(error => { this.ready = null; throw error; });
     return { database, fts };
   }
   async save(profile: string, section: Section, rows: CatalogRow[], savedAt: string) {
