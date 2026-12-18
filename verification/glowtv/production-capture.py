@@ -101,7 +101,11 @@ with sync_playwright() as p:
    button(page,'Add full TV guide').click();page.get_by_label('XMLTV URL',exact=True).fill('https://provider.example/guide.xml');button(page,'Save and refresh guide').click()
    page.get_by_role('button',name=re.compile('Evening light')).first.wait_for(timeout=20000)
    capture(page,path=str(out/(name+'-guide.png')))
-   if edition=='tv':back()
+   if edition=='tv':
+    button(page,'Earlier').click();page.wait_for_timeout(800)
+    programme=page.get_by_role('button',name=re.compile('Evening light')).first
+    box=programme.bounding_box();assert box and 0<=box['x']<width-24,('Sparse guide programme is off-screen',box)
+    capture(page,path=str(out/'tv-earlier-guide.png'));back()
    # Series detail includes the scrollable header, seasons and episode rows.
    if edition=='tv':button(page,'Series').click()
    else:

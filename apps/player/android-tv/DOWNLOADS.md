@@ -2,16 +2,16 @@
 
 [← Edition guide](README.md) · [All version history](CHANGELOG.md)
 
-## Current published version: 1.0.4
+## Current published version: 1.0.5
 
-- [**Direct GitHub download — GlowTV-TV.apk**](https://github.com/nhshajib/NodeCast/releases/download/glowtv-android-v1.0.4/GlowTV-TV.apk)
-- [Release page and version-specific changelog](https://github.com/nhshajib/NodeCast/releases/tag/glowtv-android-v1.0.4)
-- [Checksum file](https://github.com/nhshajib/NodeCast/releases/download/glowtv-android-v1.0.4/GlowTV-TV.apk.sha256)
-- Published: 2026-11-26
+- [**Direct GitHub download — GlowTV-TV.apk**](https://github.com/nhshajib/NodeCast/releases/download/glowtv-v1.0.5/GlowTV-TV.apk)
+- [Release page and version-specific changelog](https://github.com/nhshajib/NodeCast/releases/tag/glowtv-v1.0.5)
+- [Checksum file](https://github.com/nhshajib/NodeCast/releases/download/glowtv-v1.0.5/GlowTV-TV.apk.sha256)
+- Published: 2026-12-18
 - Status: Stable release
-- Size: 240,597,887 bytes (229.5 MiB)
+- Size: 240,601,983 bytes (229.5 MiB)
 - Minimum OS: Android API 24 or later
-- SHA-256: `07d1a71ad507eff07808362bf7061837b580a1b82d8d518944f912fa8fb167ec`
+- SHA-256: `bed51275454e8418b2785bfba4331ef47bf909f029b1c72fc7d6874b5c70e4ec`
 
 This is a published GlowTV binary.
 
@@ -24,14 +24,14 @@ This is a published GlowTV binary.
 - **A lighter channel library:** Keep favorite Live TV categories first. Use a text list, enable logos or a grid, and hold OK or press Menu on a category to pin it.
 - **Take your settings with you:** Export and import an encrypted backup of profiles and preferences. Use family controls for protected categories.
 
-## What changed in 1.0.4
+## What changed in 1.0.5
 
-- Clearer headings, consistent spacing and compact channel and Settings rows across phone, tablet and TV.
-- Poster actions sit below artwork. Series pages have one title and visible option states; larger phone text uses readable library rows.
-- Previous and Next live-channel controls on native and VLC playback, with dark surfaces that keep controls readable over bright video.
-- Aligned guide rows, clearer selected days and an explicit On now label.
-- A shorter favorite-channel hero with aligned actions, more room around focus rings, and a guide that opens from the saved catalogue in Settings.
-- The supplied launch film replaces the old splash mark; existing playlists, backups, signing and navigation animations are retained.
+- M3U movie detection handles signed links and fragments while preserving the original playback URL. Refresh an existing playlist to apply the corrected grouping.
+- Profile edits retain lists and settings. Replacement profiles save before the old cache is removed.
+- Backup updates combine saved list items and reject profiles from a different provider.
+- Guide sources are checked before saving, repeated schedules are collapsed, and complete timeline windows remain visible.
+- Parental restrictions include multi-category series; cleared recent channels stay out of the player picker.
+- Saved channel launches ignore older requests, the player channel list follows the current channel scope, and search loads the required libraries.
 
 Install the correct edition over your existing app to retain local profiles. Android does not require weekly signing renewal.
 

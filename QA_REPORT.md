@@ -1,39 +1,20 @@
-# GlowTV production QA report
+# GlowTV 1.0.5 production QA
 
-Reviewed baseline b11d16487a78ed717a328f893d71b6b2b897f8b3. Work is on codex/glowtv-production-qa-b11d164. Main and published downloads were not changed.
-
-## Executive summary
-
-18 grouped defects have focused fixes, plus TV stale-launch guards, guide profile remounting and timeline alignment. Production readiness is not established. Additional inspection findings and the missing native verification are listed in RELEASE_READINESS.md. No native device results are claimed.
-
-## Results
-
-Fresh baseline passed 192 app tests, TypeScript and 28 Python tooling tests. Final regression suite passes 200/200. Grid and protected playback scope checks pass. Shared-phone, Android-themed and TV web exports pass. Native binaries were not built. Existing Node typeless-package and experimental SQLite warnings remain. No dependency upgrades, app identifiers, signing, engine patches or persisted formats changed.
-
-Eight behavioral tests were added across six test files. They cover all reported URL failures, 1k/10k/50k/100k playlists, parental restrictions, guide health, cleared recents, malformed artwork, backup account separation and SQLite initialization retry. The provider-deletion, Undo and VLC changes still need UI/native failure-injection regression coverage.
-
-Browser captures cover 22 viewport/theme cases and each case opens the provider form, for 44 screenshots. These checks cover onboarding and provider forms, not every loaded library screen. See verification/glowtv/production-qa/visual.json for timings, errors and overflow checks. These are reduced-motion cold loads on a Cloud host, without a before/after device comparison. Screenshots were visually spot-checked at 320px. Full large-text and all-screen audits remain outstanding.
-
-## Area summary
+Build 10007 ships 26 groups of fixes: the 18 findings in the severity table, seven follow-up groups, and one regression discovered during native testing. The baseline was b11d164. Installers were compiled from 423b37020cdd0ebdfd9b97e90df40aaa81f600d1. [Root causes, affected files and regression coverage](BUG_FIXES.md).
 
 | Area | Issues found | Fixed | Verified | Remaining | Status |
 | --- | --- | --- | --- | --- | --- |
-| M3U | Classification | Yes | Regression tests through 100k | Real-provider integration | Fixed locally |
-| Data/privacy | Queue deadlock, restrictions, profile loss, backup identity, recents | Focused fixes | Pure logic tests, typecheck | Profile failure injection, backup list merge | Partial |
-| Playback | Paused startup, stale URL resolution | Guards and visible controls | Typecheck, protected-scope check | Native codec, lifecycle, network, rapid-switch tests | Partial |
-| Startup/performance | Font/data serialization, blank frame, guide grouping | Yes | Exports, synthetic benchmark | Device cold/warm timing and memory | Partial |
-| Guide | Stale mapping, quadratic grouping, zero offset/profile lifetime | Yes | Mapping test, exports | Save transaction, query cap, duplicate schedules | Partial |
-| UI/TV | Profile/form and focus paths inspected | Limited state fixes | Onboarding/form browser capture | All screens, D-pad, Fire TV and accessibility | Partial |
-| Builds | Web configurations | Pass | Three exports | Native builds/simulators | Partial |
+| M3U and provider privacy | Wrong media classification, malformed artwork, credential preview | Path-only detection, safe decoding and redaction | Signed, relative, mixed and malformed inputs through 100k entries | Private providers | Passed fixtures |
+| Catalogue, profiles and backups | Fallback write deadlock, retry, identity, data loss and restrictions | Ordered saves, guarded writes, isolated state and validated merges | Failure injection, backup and policy tests | Power loss during native writes and physical upgrades | Passed scoped tests |
+| Playback and search | Stale launches, paused VLC startup, obsolete recents and stale episode snapshots | Guard async launches, rearm watchdog and refresh affected state | Native fixture playback, transport and simulator UI checks | Full codec, track, network and hardware matrix | Passed CI |
+| Guide | False matches, duplicate slots, slow grouping, incomplete windows and unreachable catch-up | Validate before saving, deduplicate, index and initialize shared timeline once | DST regression, sparse guide, native remote full suite | Individual provider corrections | Passed CI |
+| Startup and layout | Serialized hydration and blank feedback before first frame | Load data alongside fonts and show feedback during handoff | Simulator cold starts/resume, 22 browser viewport/theme cases | Physical startup timings and largest accessibility settings | Passed scoped tests |
+| Distribution | Superseded build 10006 failed native TV full suite | Rebuilt all editions with corrected timeline | Stable public assets match local SHA-256, companion digests and sizes | Hardware QA | CI gate passed |
 
-Detailed causes and files are in BUG_FIXES.md. Measurements are in PERFORMANCE_REPORT.md. Device status is in DEVICE_TEST_MATRIX.md. The mobile-agent preparation is in verification/glowtv/mobile-agent-testers/README.md. No paid model testing was started.
+## Test evidence
 
-## 1.0.5 follow-up
+Baseline passed 192 app tests and 28 Python tests. The final build passed 205 app tests, 28 Python tests, TypeScript, UI-grid and protected-scope guards. Shared, Android-themed and TV web exports passed. Full browser walkthroughs covered Home, library, guide, settings and playback. See [browser screenshots](verification/glowtv/production-qa-1.0.5/default/), [corrected TV guide](verification/glowtv/production-qa-1.0.5/10007/), [responsive cases](verification/glowtv/production-qa/visual.json) and [32 native captures](verification/glowtv/native/).
 
-Build 10006 uses source 595db5692ba7bf349ead021d14fcef9a09512871. Follow-up fixes cover guide source validation, cancelled guide refresh state, full timeline windows, duplicate XMLTV/Xtream slots, backup list unions and unrelated update targets, list-only section hydration, explicit episode refresh, TV cross-section search and player channel scope.
+[Android build](https://github.com/nhshajib/NodeCast/actions/runs/49695729589) · [iPhone and iPad build and UI tests](https://github.com/nhshajib/NodeCast/actions/runs/49695733045) · [phone design](https://github.com/nhshajib/NodeCast/actions/runs/49699023442) · [phone full](https://github.com/nhshajib/NodeCast/actions/runs/49699026814) · [TV design](https://github.com/nhshajib/NodeCast/actions/runs/49701718899) · [TV full](https://github.com/nhshajib/NodeCast/actions/runs/49698914570) · [TV API 30 core](https://github.com/nhshajib/NodeCast/actions/runs/49702919169).
 
-203 app tests and 28 Python tooling tests pass. TypeScript, both guards and shared/Android/TV web exports pass. Browser integration walkthroughs pass on iPhone-style, Android-style, iPad and TV exports, covering all seven settings destinations, guide source/parsed schedule, series, search, movies, decoded demo playback, Next/Previous channel and player options. All four report no page errors. See verification/glowtv/production-qa-1.0.5/default/checks.json and the adjacent screenshots. This is browser evidence and does not establish native D-pad or hardware behavior.
-
-Native build and audit runs were started on the review branch. Android phone/TV run is https://github.com/nhshajib/NodeCast/actions/runs/49691380372 and iPhone/iPad run is https://github.com/nhshajib/NodeCast/actions/runs/49691400353. Their final results will be recorded before publication.
-
-A later test-only change adds failure-injection coverage of the catalogue fallback queue. It fails against baseline b11d164 with a deadlock timeout and passes against the compiled runtime source. The complete reviewed test suite now passes 204/204. Test sources differ from the native build commit by this additional regression test only. Navigation validation run 49692717057 passed against the compiled source.
+The final TV capture focuses the top Home control to keep the heading in view. The Android frame importer samples the dark scene immediately above the decoded green band. Its original RGB and area thresholds remain in force. [Measurements](PERFORMANCE_REPORT.md) and [device coverage](DEVICE_TEST_MATRIX.md) record the test boundaries.

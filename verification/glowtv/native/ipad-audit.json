@@ -4,7 +4,7 @@
   "failedTests": 0,
   "device": {
     "architecture": "arm64",
-    "deviceId": "2A020491-3EBC-4783-8622-F8314CC00294",
+    "deviceId": "766C11E0-B3A0-4752-A89C-13EB6F38825C",
     "deviceName": "iPad Pro 13-inch (M5)",
     "modelName": "iPad Pro 13-inch (M5)",
     "osBuildNumber": "23F77",
@@ -12,7 +12,7 @@
     "platform": "iOS Simulator"
   },
   "scope": "Native simulator UI tests and captures; physical-device testing is separate.",
-  "workflow": "https://github.com/nhshajib/NodeCast/actions/runs/45828793220",
-  "source": "792bd9c9fc55e6a0fc3b32f953600634c448f340",
-  "appVersion": "1.0.4"
+  "workflow": "https://github.com/nhshajib/NodeCast/actions/runs/49695733045",
+  "source": "423b37020cdd0ebdfd9b97e90df40aaa81f600d1",
+  "appVersion": "1.0.5"
 }

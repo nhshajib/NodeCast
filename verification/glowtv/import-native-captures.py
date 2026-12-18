@@ -55,8 +55,12 @@ with Image.open(files['player'])as image:
  # 1.0.4 adds opaque transport buttons across the older Android probe. Probe
  # below them, above the original green scene band. Keep both color ranges
  # and thresholds unchanged: black video or green UI alone still cannot pass.
+ # 1.0.5 Android native captures place the decoded green band at y=.249.
+ # The older .245-.255 crop straddles that band. Inspect y=.235-.240,
+ # below the transport buttons and above the band. RGB ranges and both
+ # pass thresholds remain unchanged, so black video still fails.
  version=tuple(map(int,args.app_version.split('.')))if args.app_version else (0,)
- top,bottom=(.4,.44)if platform=='tv'else(.22,.23)if platform=='ios'else((.245,.255)if version>=(1,0,4)else(.23,.24))if platform=='android'else(.14,.16)
+ top,bottom=(.4,.44)if platform=='tv'else(.22,.23)if platform=='ios'else((.235,.24)if version>=(1,0,5)else(.245,.255)if version>=(1,0,4)else(.23,.24))if platform=='android'else(.14,.16)
  scene=list(image.crop((int(width*.2),int(height*top),int(width*.8),int(height*bottom))).get_flattened_data())
  dark=sum(14<r<24 and 48<g<59 and 37<b<47 for r,g,b in scene)/len(scene)
  assert dark>.5,f'No original dark scene background in {platform} player capture ({dark:.4f})'

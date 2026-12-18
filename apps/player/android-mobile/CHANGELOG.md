@@ -1,5 +1,16 @@
 # Android mobile version history
 
+## GlowTV 1.0.5 · build 10007 · December 18, 2026
+
+- M3U movie detection handles signed links and fragments while preserving the original playback URL. Refresh an existing playlist to apply the corrected grouping.
+- Profile edits retain lists and settings. Replacement profiles save before the old cache is removed.
+- Backup updates combine saved list items and reject profiles from a different provider.
+- Guide sources are checked before saving, repeated schedules are collapsed, and complete timeline windows remain visible.
+- Parental restrictions include multi-category series; cleared recent channels stay out of the player picker.
+- Saved-title playback ignores older requests, paused VLC starts show recovery controls, and Refresh episodes fetches an updated episode list.
+
+[Stable release](https://github.com/nhshajib/NodeCast/releases/tag/glowtv-v1.0.5) · [Download details](DOWNLOADS.md)
+
 ## 1.0.4 — November 26, 2026
 
 - Clearer headings, consistent spacing and compact channel and Settings rows across phone, tablet and TV.

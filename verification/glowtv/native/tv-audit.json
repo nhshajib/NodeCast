@@ -23,11 +23,11 @@
   ],
   "actualVideoPixels": true,
   "androidApi": "35",
-  "emulatorGpu": "swangle",
+  "emulatorGpu": "swiftshader_indirect",
   "scope": "Android emulator; physical Fire TV and iPhone hardware are separate checks.",
-  "workflow": "https://github.com/nhshajib/NodeCast/actions/runs/45837260090",
-  "source": "792bd9c9fc55e6a0fc3b32f953600634c448f340",
-  "appVersion": "1.0.4",
-  "captureSource": "1c84d649a8ad8e44f546c1caf17316a18cdde835",
-  "buildWorkflow": "https://github.com/nhshajib/NodeCast/actions/runs/45828787534"
+  "workflow": "https://github.com/nhshajib/NodeCast/actions/runs/49701718899",
+  "source": "423b37020cdd0ebdfd9b97e90df40aaa81f600d1",
+  "appVersion": "1.0.5",
+  "captureSource": "fb485c5667c50ddfe290ec7038e1d884fb850afb",
+  "buildWorkflow": "https://github.com/nhshajib/NodeCast/actions/runs/49695729589"
 }

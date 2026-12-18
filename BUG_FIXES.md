@@ -1,6 +1,6 @@
 # GlowTV production QA fixes
 
-Baseline b11d16487a78ed717a328f893d71b6b2b897f8b3. Changes are on codex/glowtv-production-qa-b11d164. No main push or release.
+Baseline b11d16487a78ed717a328f893d71b6b2b897f8b3. Changes are on codex/glowtv-production-qa-b11d164. Released as 1.0.5 build 10007.
 
 18 grouped code defects addressed. Additional changes guard TV saved-title launches against stale requests, remount guide state per profile, align zero-offset guide rows and use indexed channel matching in guide searches. Native integration confirmation remains required.
 
@@ -37,4 +37,6 @@ Regression coverage added for M3U signed URLs, fragments, query suffixes, upperc
 - TV search loads all required sections, and the player channel picker uses the same channel scope as zapping.
 - Pausing VLC clears the first-frame watchdog until playback resumes.
 
-Regression suite now has 203 tests. New tests verify list-union preservation and limits, unrelated backup targets and XMLTV duplicates with DST repeated hours. UI callback changes additionally have full browser walkthrough coverage and await native runs.
+The final suite has 205 tests. New tests verify list-union preservation and limits, unrelated backup targets and XMLTV duplicates with DST repeated hours. UI callback changes additionally have full browser walkthrough coverage and a passing native CI release gate. See QA_REPORT.md for the limits of that evidence.
+
+- **High, TV guide.** The remote could not reach catch-up in a sparse Earlier window on build 10006. Initialize the shared scroll position only after programmes arrive and preserve a user-selected zero. See GuideTimeline.tsx, timelineOffset.ts and the passing full remote suite on build 10007.

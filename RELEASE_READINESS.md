@@ -1,9 +1,7 @@
-# Release readiness
+# GlowTV 1.0.5 release decision
 
-Not ready to publish on the evidence from this task alone. App version and build numbers remain unchanged. No signing, identifiers, release credentials, production endpoints, website or release workflows were changed.
+Build 10007 passed the emulator/simulator release gate. Both stable releases were published on December 18, 2026. Each public installer matched its local package size and SHA-256. Android uses the established GlowTV release certificate. The iPhone/iPad IPA requires personal signing.
 
-Required remaining gates include native iOS/iPadOS/Android/Fire TV builds and simulator or device playback tests, full loaded-screen accessibility walkthrough, network interruption and rapid-switch integration tests, cache failure injection, and backup transaction tests for every changed profile path.
+[Android release](https://github.com/nhshajib/NodeCast/releases/tag/glowtv-v1.0.5) · [iPhone and iPad release](https://github.com/nhshajib/NodeCast/releases/tag/ios-v1.0.5) · [Android publication checks](https://github.com/nhshajib/NodeCast/actions/runs/50205647918) · [Apple publication checks](https://github.com/nhshajib/NodeCast/actions/runs/50205757607).
 
-The additional guide, backup, list-only hydration and episode-refresh inspection findings were addressed in source 595db5692ba7bf349ead021d14fcef9a09512871. Native build and simulator/emulator workflows are in progress. Physical-device and real-provider verification remain separate.
-
-mobile-agent-testers remains prepared only, because the invoked upstream skill requires owner-provisioned encrypted runners and model authorization. See verification/glowtv/mobile-agent-testers/README.md. No paid testing or external resources were initiated.
+Build 10006 was superseded after a failing TV remote catch-up test. Build 10007 passed the same full suite. Physical hardware, comprehensive accessibility testing, real provider compatibility, interruption recovery across every engine, memory and frame-rate measurements remain outside the verified scope. [QA results](QA_REPORT.md) · [Device matrix](DEVICE_TEST_MATRIX.md) · [Performance measurements](PERFORMANCE_REPORT.md).

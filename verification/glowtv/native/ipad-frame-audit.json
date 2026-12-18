@@ -1,8 +1,8 @@
 {
-  "workflow": "https://github.com/nhshajib/NodeCast/actions/runs/45828793220",
-  "source": "792bd9c9fc55e6a0fc3b32f953600634c448f340",
+  "workflow": "https://github.com/nhshajib/NodeCast/actions/runs/49695733045",
+  "source": "423b37020cdd0ebdfd9b97e90df40aaa81f600d1",
   "capture": "ipad-player.png",
-  "sha256": "c2323eb5763a2b3ba20ffb5a80682bd1ce9cf5b2e433c6cc7eac8b3fa7ad02eb",
+  "sha256": "899b5911c37522824d876f48bb80998baacbab026a2382d93927c8af248d6b1b",
   "greenVideoBandFraction": 0.06684272300469483,
   "darkSceneRegionFraction": 0.8057817888326363,
   "darkSceneNormalizedBounds": [

@@ -1,8 +1,8 @@
 # GlowTV changes
 
-## 1.0.5 — December 16, 2026
+## 1.0.5 — December 18, 2026
 
-Build 10006. Publication pending platform checks.
+Build 10007. Stable releases for iPhone, iPad, Android phone, Android TV and Fire TV.
 
 - Fix M3U classification for fragments, signed query parameters and uppercase file extensions.
 - Preserve profile lists and preferences, save replacement profiles before cache cleanup, and isolate delayed history changes.
