@@ -1,0 +1,1 @@
+PASS: protected playback/transaction models, native engine patches and lifecycle effects; navigation and animation definitions preserved. Audit 0.7.3 authorizes TV focus/key UI and skipping the intro when data is ready.

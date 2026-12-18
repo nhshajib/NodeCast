@@ -1,5 +1,19 @@
 # GlowTV changes
 
+## 1.0.5 — December 18, 2026
+
+Build 10007. Stable releases for iPhone, iPad, Android phone, Android TV and Fire TV.
+
+- Fix M3U classification for fragments, signed query parameters and uppercase file extensions.
+- Preserve profile lists and preferences, save replacement profiles before cache cleanup, and isolate delayed history changes.
+- Apply parental restrictions across multiple series categories, and keep cleared recents out of player history.
+- Recover from transient catalogue initialization and fallback-write failures.
+- Ignore stale saved-title playback requests and expose paused VLC startup controls.
+- Validate guide sources before saving, resolve only existing guide IDs, retain complete timeline windows and collapse duplicate schedules.
+- Merge backup lists without silently discarding titles, and reject unrelated update targets.
+- Load data alongside fonts, show startup feedback and reduce guide-index copying.
+
+
 ## 1.0.4 — November 26, 2026
 
 Android phone and TV were published on November 26; iPhone/iPad followed on November 29 after the native simulator checks passed. All three editions are stable, build 10005.

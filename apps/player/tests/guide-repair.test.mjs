@@ -69,3 +69,18 @@ test('empty guide rows explain why', () => {
   assert.equal(guideRowState({ matched: true, programmes: 0, from: now, now, failed: true }), 'download-failed');
   assert.equal(guideRowState({ matched: true, programmes: 4, from: now, now, failed: true }), 'ok');
 });
+
+test('a removed manual guide mapping is reported unresolved',()=>{
+ const item=ch(1,'Sky News','sky.news');
+ assert.deepEqual(guideHealth([item],{url:'',mapping:{[item.id]:'deleted'}},guide).unmatched,[item]);
+});
+
+test('guide waits for schedules and initializes one shared offset without replacing a chosen zero',async()=>{
+ const {initialTimelineOffset}=await import('../src/timelineOffset.ts');
+ const state={initialized:false};
+ assert.equal(initialTimelineOffset(state,[],0),null);assert.equal(state.initialized,false);
+ assert.equal(initialTimelineOffset(state,[{start:7200000},{start:14400000}],0),680);
+ assert.equal(initialTimelineOffset(state,[{start:18000000}],0),null,'later rows share the first offset');
+ assert.equal(initialTimelineOffset({initialized:true},[{start:7200000}],0),null,'zero offset chosen by the user is retained');
+ assert.equal(initialTimelineOffset({initialized:false},[{start:-1000}],0),0,'on-now programmes start at the window edge');
+});

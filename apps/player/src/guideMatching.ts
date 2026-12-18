@@ -13,7 +13,7 @@ export function guideIndex(guideChannels: GuideChannel[]) {
   for (const channel of guideChannels) {
     const name = normalizeSearch(channel.name);
     if (!name) continue;
-    byName.set(name, [...(byName.get(name) || []), channel.id]);
+    const bucket = byName.get(name); if (bucket) bucket.push(channel.id); else byName.set(name, [channel.id]);
   }
   return { ids, byName };
 }
@@ -24,7 +24,7 @@ export function guideIndex(guideChannels: GuideChannel[]) {
  */
 export function resolveGuideId(channel: Channel, settings: GuideSettings | undefined, index: ReturnType<typeof guideIndex>, nameCounts?: Map<string, number>): GuideMatch {
   const manual = settings?.mapping?.[channel.id];
-  if (manual) return { guideId: manual, source: 'manual' };
+  if (manual) return index.ids.has(manual) ? { guideId: manual, source: 'manual' } : null;
   if (channel.epgId && index.ids.has(channel.epgId)) return { guideId: channel.epgId, source: 'epg' };
   const name = normalizeSearch(channel.name);
   const candidates = index.byName.get(name);
@@ -84,7 +84,7 @@ export const offsetLabel = (minutes = 0) => {
 export function mergeHistory(existing: GuideProgramme[], incoming: GuideProgramme[], now: number, lookbackDays = 1): GuideProgramme[] {
   const floor = now - Math.max(1, Math.min(7, lookbackDays)) * 86400000;
   const byChannel = new Map<string, GuideProgramme[]>();
-  for (const programme of incoming) byChannel.set(programme.channel, [...(byChannel.get(programme.channel) || []), programme]);
+  for (const programme of incoming) { const bucket = byChannel.get(programme.channel); if (bucket) bucket.push(programme); else byChannel.set(programme.channel, [programme]); }
   const kept = existing.filter(old => old.end <= now && old.end > floor && !(byChannel.get(old.channel) || []).some(fresh => fresh.start < old.end && fresh.end > old.start));
   return [...kept, ...incoming].sort((a, b) => a.channel.localeCompare(b.channel) || a.start - b.start);
 }

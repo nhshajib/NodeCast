@@ -33,3 +33,5 @@ import './tv-fixes.test.mjs';
 import './refresh-home.test.mjs';
 
 import './player-polish.test.mjs';
+
+import './library-store.integration.mjs';

@@ -70,3 +70,21 @@ test('without choices, import behaves exactly as before (adds copies)', () => {
   assert.equal(mergeProfile(current().profiles[0], { ...current().profiles[0], favorites: ['live:9'] }).favorites.length, 1);
   assert.equal(localM3U.kind, 'm3u');
 });
+
+test('M3U accounts on a shared endpoint are never suggested as the same profile',async()=>{
+ const {originKey}=await import('../src/backupModel.ts');
+ const p=address=>({provider:{kind:'m3u',address,username:'',password:''}});
+ assert.notEqual(originKey(p('https://fixture.invalid/get.php?token=one')),originKey(p('https://fixture.invalid/get.php?token=two')));
+});
+
+test('backup Update preserves local list items and absent settings, without truncation',()=>{
+ const list=(id,items)=>({id,name:id,items,createdAt:'2026-11-22T00:00:00.000Z'});
+ const target=profile('d',{...xtream},{lists:[list('same',['live:1'])],autoplayNext:true,restrictedGroups:['Adult']});
+ const incoming=profile('p',{...xtream},{lists:[list('same',['live:2'])],autoplayNext:undefined,restrictedGroups:undefined});
+ const merged=mergeProfile(target,incoming);
+ assert.deepEqual(merged.lists[0].items,['live:1','live:2']);assert.equal(merged.autoplayNext,true);assert.deepEqual(merged.restrictedGroups,['Adult']);
+ assert.throws(()=>mergeProfile({...target,lists:Array.from({length:50},(_,i)=>list(`list-${i}`,[]))},{...incoming,lists:[list('extra',[])]}),/Invalid lists/);
+});
+test('backup Update rejects an unrelated existing target',()=>{
+ assert.throws(()=>planImportWithChoices(v2(),current(),null,'a'.repeat(16),false,{p1:{action:'update',targetId:'d2'},p2:{action:'add'},p3:{action:'add'}}),/different provider/);
+});

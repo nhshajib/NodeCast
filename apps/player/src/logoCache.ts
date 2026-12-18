@@ -14,7 +14,8 @@ export function safeLogo(url: string | undefined, provider?: Pick<Provider, 'use
   if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return undefined;
   if (parsed.username || parsed.password) return undefined;
   for (const key of parsed.searchParams.keys()) if (secretKey.test(key)) return undefined;
-  const plain = decodeURIComponent(parsed.href);
+  let plain: string;
+  try { plain = decodeURIComponent(parsed.href); } catch { return undefined; }
   for (const secret of [provider?.username, provider?.password]) if (secret && secret.length >= 3 && plain.includes(secret)) return undefined;
   return parsed.href;
 }

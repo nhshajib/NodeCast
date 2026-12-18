@@ -42,3 +42,10 @@ test('playback help is specific for known failures and honest about unknown ones
   assert.equal(playbackHelp(classifyFailure('weird provider code 777')).title, 'The reason wasn’t reported');
   assert.match(playbackHelp(classifyFailure('HTTP 403 Forbidden')).title, /refused/);
 });
+
+test('cleared recents cannot reappear in previous-channel or recent-channel pickers',()=>{
+ const item={id:'live:42',name:'Fixture',kind:'live',group:'Demo'};
+ const history=[{item,lastPlayedAt:new Date().toISOString(),hiddenFromRecents:true}];
+ assert.equal(previousChannel(history,'live:1',[item]),null);
+ assert.deepEqual(recentChannelPicker(history,'live:1',[item]),[]);
+});

@@ -1,0 +1,7 @@
+.................Remote Select: Home
+...........
+----------------------------------------------------------------------
+Ran 28 tests in 0.016s
+
+OK
+Private release signature verified: output.apk

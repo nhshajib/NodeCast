@@ -70,7 +70,7 @@ export function resolveSaved(ids: string[], catalogue: Media[], restricted: stri
   for (const id of ids) {
     const item = byId.get(id);
     if (!item) { unavailable.push(id); continue; }
-    if (!unlocked && (matchesAny(item.group, restricted) || (!!item.accessGroup && restricted.includes(item.accessGroup)))) continue;
+    if (!unlocked && (matchesAny(item.group, restricted) || (!!item.accessGroup && matchesAny(item.accessGroup,restricted)))) continue;
     available.push(item);
   }
   return { available, unavailable };

@@ -1,20 +1,20 @@
 {
-  "assetId": 796174548,
-  "downloadCount": 4,
-  "version": "1.0.4",
-  "tag": "android-v1.0.4",
-  "publishedAt": "2026-11-26T14:04:44Z",
-  "source": "https://github.com/nhshajib/NodeCast/releases/tag/android-v1.0.4",
+  "assetId": 898876053,
+  "downloadCount": 0,
+  "version": "1.0.5",
+  "tag": "glowtv-v1.0.5",
+  "publishedAt": "2026-12-18T02:00:13Z",
+  "source": "https://github.com/nhshajib/NodeCast/releases/tag/glowtv-v1.0.5",
   "prerelease": false,
   "legacy": false,
   "file": "GlowTV.apk",
-  "url": "https://github.com/nhshajib/NodeCast/releases/download/android-v1.0.4/GlowTV.apk",
-  "size": 242149257,
-  "sha256": "3432888a9766def774f799f81ecace9349e4684ded17014c98d9b6d982475d52",
-  "checksumUrl": "https://github.com/nhshajib/NodeCast/releases/download/android-v1.0.4/GlowTV.apk.sha256",
+  "url": "https://github.com/nhshajib/NodeCast/releases/download/glowtv-v1.0.5/GlowTV.apk",
+  "size": 242153353,
+  "sha256": "a4f311ba36c3d4013915a682f82537b8b9c51b1946a430604cad55250d779c4a",
+  "checksumUrl": "https://github.com/nhshajib/NodeCast/releases/download/glowtv-v1.0.5/GlowTV.apk.sha256",
   "minimumOS": "Android API 24 or later",
-  "previousDownloadCount": 47,
-  "checkedAt": "2026-11-29T00:03:47.642Z",
+  "previousDownloadCount": 66,
+  "checkedAt": "2026-12-18T02:00:41.954307+00:00",
   "edition": "android",
   "features": [
     {
@@ -43,11 +43,11 @@
     }
   ],
   "changes": [
-    "Clearer headings, consistent spacing and compact channel and Settings rows across phone, tablet and TV.",
-    "Poster actions sit below artwork. Series pages have one title and visible option states; larger phone text uses readable library rows.",
-    "Previous and Next live-channel controls on native and VLC playback, with dark surfaces that keep controls readable over bright video.",
-    "Aligned guide rows, clearer selected days and an explicit On now label.",
-    "Favorite-channel Home, pinned Live TV categories and pull to refresh with loading placeholders.",
-    "The supplied launch film replaces the old splash mark; existing playlists, backups, signing and navigation animations are retained."
+    "M3U movie detection handles signed links and fragments while preserving the original playback URL. Refresh an existing playlist to apply the corrected grouping.",
+    "Profile edits retain lists and settings. Replacement profiles save before the old cache is removed.",
+    "Backup updates combine saved list items and reject profiles from a different provider.",
+    "Guide sources are checked before saving, repeated schedules are collapsed, and complete timeline windows remain visible.",
+    "Parental restrictions include multi-category series; cleared recent channels stay out of the player picker.",
+    "Saved-title playback ignores older requests, paused VLC starts show recovery controls, and Refresh episodes fetches an updated episode list."
   ]
 }

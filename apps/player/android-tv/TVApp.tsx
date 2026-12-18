@@ -196,7 +196,7 @@ function TVContent({ onReady, launchComplete }: { onReady: () => void; launchCom
   const recentOnly = browse.recentOnly || false;
   const organizationKey=`${activeId||'empty'}:${organizeSection}`;
   const organizationScope=browseStates[organizationKey]?.scope||active?.library?.tvSearchScope?.[organizeSection]||'section';
-  const favoriteSectionKey=useMemo(()=>favoriteSections(active?.favorites||[]).join(','),[active?.favorites]);
+  const favoriteSectionKey=useMemo(()=>favoriteSections([...(active?.favorites||[]),...(active?.lists||[]).flatMap(list=>list.items)]).join(','),[active?.favorites,active?.lists]);
   useEffect(()=>{if(page==='live'||page==='movies'||page==='series')lastSection.current=page;},[page]);
   const changeBrowse = (patch: Partial<typeof browse>) => setBrowseStates(current => ({ ...current, [browseKey]: { ...(current[browseKey] || browse), ...patch } }));
   const setQuery = (query: string) => changeBrowse({ query });
@@ -240,7 +240,7 @@ function TVContent({ onReady, launchComplete }: { onReady: () => void; launchCom
     if (!active || page === 'settings') { setBusy(false); return; }
     const profile = active;
     const owner = browseKey;
-    const sections: Section[] = profile.provider.kind === 'm3u' ? ['live'] : page === 'favorites' ? favoriteSections(profile.favorites) : browse.scope === 'all' && !!deferred.trim() ? ['live', 'movies', 'series'] : [page];
+    const sections: Section[] = profile.provider.kind === 'm3u' ? ['live'] : page === 'favorites' ? favoriteSections([...profile.favorites,...(profile.lists||[]).flatMap(list=>list.items)]) : (searchPage || browse.scope === 'all') && !!deferred.trim() ? ['live', 'movies', 'series'] : [page];
     if(!sections.length){setLibraryData({key:owner,items:[]});setBusy(false);return;}
     setBusy(true); setLoadStep('Opening your saved channels…');
     void (async () => {
@@ -276,7 +276,7 @@ function TVContent({ onReady, launchComplete }: { onReady: () => void; launchCom
       setBusy(false);
     })().catch(() => { if (!controller.signal.aborted) { setError('Could not load your library. Try Refresh library.'); setBusy(false); } });
     return () => controller.abort();
-  }, [activeId, active?.provider, page, revision, browse.scope, !!deferred.trim(), page==='favorites'?favoriteSectionKey:null,active?.library?.tvLiveLayout,active?.library?.tvChannelLogos]);
+  }, [activeId, active?.provider, page, revision, searchPage, browse.scope, !!deferred.trim(), page==='favorites'?favoriteSectionKey:null,active?.library?.tvLiveLayout,active?.library?.tvChannelLogos]);
   useEffect(()=>{
     if(!active || overlay!=='organize' || organizeMode==='settings'){setOrganizeBusy(false);return;}
     const controller=new AbortController();const profile=active;
@@ -314,7 +314,7 @@ function TVContent({ onReady, launchComplete }: { onReady: () => void; launchCom
   };
   useEffect(()=>{const sub=BackHandler.addEventListener('hardwareBackPress',()=>handleBack.current());return()=>sub.remove()},[]);
 
-  const favoriteIds=useMemo(()=>new Set(active?.favorites||[]),[active?.favorites]);
+  const favoriteIds=useMemo(()=>new Set(active?.favorites||[]),[active?.favorites,active?.lists]);
   const favoritesForIndex=page==='favorites'?favoriteIds:null;
   const favoriteOrder=page==='favorites'?active?.favorites:null;
   const scope: SearchScope = searchPage ? 'all' : browse.scope;
@@ -373,15 +373,17 @@ function TVContent({ onReady, launchComplete }: { onReady: () => void; launchCom
     try {
       if (storageError) throw new Error(storageError);
       const normalized = normalizeProvider(provider); await authenticate(normalized, controller.signal);
+      await loadLibrary(normalized, 'live', controller.signal);
       if (controller.signal.aborted) return;
-      const changed = edit && ['kind', 'address', 'username', 'password'].some(key => edit.provider[key as keyof Provider] !== normalized[key as keyof Provider]);
+      const changed = edit && ['kind', 'address', 'username', 'password', 'localText'].some(key => edit.provider[key as keyof Provider] !== normalized[key as keyof Provider]);
       if (changed && edit) {
-        await clearProfileData(edit.id);
+        // Old data is removed only after the replacement profile is saved.
         for (const key of memory.current.keys()) if (key.startsWith(`${edit.id}:`)) memory.current.delete(key);
         setBrowseStates(current => Object.fromEntries(Object.entries(current).filter(([key]) => !key.startsWith(`${edit.id}:`))));
       }
-      const profile: Profile = { ...(edit || { id: `tv-${Date.now().toString(36)}`, createdAt: new Date().toISOString(), favorites: [] }), provider: normalized, ...(changed ? { favorites: [], hiddenGroups: [], channelPlayback: undefined, guide:undefined, restrictedGroups:undefined, library:undefined } : {}) };
-      await updateVault(current => ({ ...current, activeId: profile.id, profiles: [...current.profiles.filter(p => p.id !== profile.id), profile] }));
+      const profile: Profile = { ...(edit || { id: `tv-${Date.now().toString(36)}`, createdAt: new Date().toISOString(), favorites: [] }), provider: normalized, ...(changed ? { id: `tv-${Date.now().toString(36)}-${Math.random().toString(36).slice(2,9)}`, lists: undefined, hiddenItems: undefined, favorites: [], hiddenGroups: [], channelPlayback: undefined, guide:undefined, restrictedGroups:undefined, library:undefined } : {}) };
+      await updateVault(current => ({ ...current, activeId: profile.id, profiles: [...current.profiles.filter(p => p.id !== (edit?.id || profile.id)), profile] }));
+      if (changed && edit) void clearProfileData(edit.id).catch(() => setError('The old profile cache could not be removed.'));
       if (!controller.signal.aborted && alive.current) { forceRefresh.current=true;memory.current.clear();setOverlay(null); setRevision(r => r + 1); }
     } catch (e) { if (!controller.signal.aborted && alive.current) setError((e as Error).message); }
     finally { if (!controller.signal.aborted && alive.current) setBusy(false); }
@@ -398,14 +400,15 @@ function TVContent({ onReady, launchComplete }: { onReady: () => void; launchCom
       finally { if (!controller.signal.aborted) setBusy(false); }
       return;
     }
-    const generation=++launchGeneration.current;const owner=activeId;if(playing&&playing.id!==item.id){await playerStop.current?.();if(generation!==launchGeneration.current||vaultRef.current.activeId!==owner)return;}
+    const generation=++launchGeneration.current;const owner=activeId;
     changeBrowse({ focused: item.id });
     if (!item.url && active?.provider.kind === 'm3u') {
-      const owner = active.id;
-      try { const result = await loadLibrary(active.provider, 'live'); if (vaultRef.current.activeId !== owner) return; const match = result.find(row => row.id === item.id); if (!match?.url) { setError('This title is no longer in your playlist.'); return; } item = match; }
-      catch { setError('Connect to your provider to open this saved title.'); return; }
+      try { const result = await loadLibrary(active.provider, 'live'); if (generation!==launchGeneration.current || vaultRef.current.activeId !== owner) return; const match = result.find(row => row.id === item.id); if (!match?.url) { setError('This title is no longer in your playlist.'); return; } item = match; }
+      catch { if(generation!==launchGeneration.current||vaultRef.current.activeId!==owner)return; setError('Connect to your provider to open this saved title.'); return; }
     }
     if (!item.url) { setError('Refresh your playlist to open this saved title.'); return; }
+    if(!contentAllowed(active,item,!family.enabled||family.unlocked)){family.request();return;}
+    if(playing&&playing.id!==item.id){await playerStop.current?.();if(generation!==launchGeneration.current||vaultRef.current.activeId!==owner)return;}
     if (!item.id.startsWith('episode:')) setEpisodeQueue(null);
     const options = resolvePlayback(active, item.id, preferences.player);
     const playable = preparePlayback(item, active?.provider || null, options.format);
@@ -453,7 +456,7 @@ function TVContent({ onReady, launchComplete }: { onReady: () => void; launchCom
   if(overlay==='organize'&&active)return sheet('Library organization',<View style={{flex:1,gap:8}}>{organizeSection==='live'&&<Button title="Favorite categories" variant="secondary" icon="heart-outline" onPress={()=>setOverlay('favorite-categories')}/>}<TVLibraryOptions hasDates={items.some(item=>item.kind===organizeSection&&!!item.added)} mode={organizeMode} onMode={setOrganizeMode} section={organizeSection} onSection={setOrganizeSection} m3u={active.provider.kind==='m3u'} groups={organizationGroups} hidden={active.hiddenGroups||[]} favorites={organizationFavorites} loading={organizeBusy} error={error} layout={active.library?.tvLiveLayout||'list'} logos={logos} sort={active.library?.sort?.[organizeSection]||'provider'} refreshMinutes={active.library?.refreshMinutes||30} scope={organizationScope} onScope={async scope=>{await organizeSave(profile=>({library:{tvSearchScope:{...profile.library?.tvSearchScope,[organizeSection]:scope}}}));setBrowseStates(current=>({...current,[organizationKey]:{...(current[organizationKey]||{query:'',group:'All',hidden:false}),scope}}));}} onLayout={layout=>organizeSave({library:{tvLiveLayout:layout}})} onLogos={()=>organizeSave(profile=>({library:{tvChannelLogos:profile.library?.tvChannelLogos===false}}))} onSort={order=>organizeSave({library:{sort:{[organizeSection]:order}}})} onRefresh={minutes=>organizeSave({library:{refreshMinutes:minutes}})} onToggle={group=>organizeSave(profile=>({hiddenGroups:profile.hiddenGroups?.includes(group)?profile.hiddenGroups.filter(value=>value!==group):[...(profile.hiddenGroups||[]),group]}))} onMove={(id,direction)=>organizeSave(profile=>({favorites:moveTVFavorite(profile.favorites,id,direction)}))} onRemove={id=>organizeSave(profile=>({favorites:profile.favorites.filter(value=>value!==id)}))}/></View>);
   if (overlay === 'history') return sheet('Version history', <VersionHistory />);
   if (overlay === 'channel-options' && optionItem) return sheet('Channel playback', <ChannelPlaybackOptions key={optionItem.id} value={active?.channelPlayback?.[optionItem.id]} onSave={value => saveChannelOptions(optionItem, value)} />);
-  if(overlay==='guide'&&active)return sheet('TV guide',<FullGuide onClose={()=>setOverlay(null)} onPreview={item=>{void open(item,true)}} onPreviewBounds={bounds=>setGuidePreviewBox(current=>current&&Math.abs(current.x-bounds.x)<1&&Math.abs(current.y-bounds.y)<1&&current.width===bounds.width?current:bounds)} initialFrom={guideWindows.current.get(active.id)} onWindowChange={from=>guideWindows.current.set(active.id,from)} onAuthorize={()=>{if(family.enabled&&!family.unlocked){family.request();return false;}return true;}} profile={active} channels={profileItems.filter(item=>item.kind==='live'&&contentAllowed(active,item,!family.enabled||family.unlocked)&&!matchesAny(item.group,active.hiddenGroups||[]))} onPlay={item=>{void open(item)}} onSave={guide=>patchProfile({guide})}/>);
+  if(overlay==='guide'&&active)return sheet('TV guide',<FullGuide key={active.id} onClose={()=>setOverlay(null)} onPreview={item=>{void open(item,true)}} onPreviewBounds={bounds=>setGuidePreviewBox(current=>current&&Math.abs(current.x-bounds.x)<1&&Math.abs(current.y-bounds.y)<1&&current.width===bounds.width?current:bounds)} initialFrom={guideWindows.current.get(active.id)} onWindowChange={from=>guideWindows.current.set(active.id,from)} onAuthorize={()=>{if(family.enabled&&!family.unlocked){family.request();return false;}return true;}} profile={active} channels={profileItems.filter(item=>item.kind==='live'&&contentAllowed(active,item,!family.enabled||family.unlocked)&&!matchesAny(item.group,active.hiddenGroups||[]))} onPlay={item=>{void open(item)}} onSave={guide=>patchProfile({guide})}/>);
   if (overlay === 'external' && (externalItem || playing)) return sheet('External player', <ScrollView><ExternalSheet item={(externalItem || playing)!} preferred={externalPreferred} onInternal={() => { if (externalItem) { playerOwner.current=activeId||null;setMinimized(false);setPlaying(externalItem); setFullscreen(true); } setExternalItem(null); setOverlay(null); }} onOpened={() => { setPlaying(null); setExternalItem(null); setOverlay(null); }} /></ScrollView>);
   if (overlay === 'episodes') return sheet(items.find(entry => entry.id === episodeQueue?.seriesId)?.name || 'Episodes', <View style={{ flex: 1, padding: 24 }}>{busy && <View style={u.row}><ActivityIndicator color={colors.link}/><Text style={u.body}>Loading episodes…</Text></View>}{!!error && <Notice danger>{error}</Notice>}{!busy && <SeriesEpisodes display={active?.seriesDisplay} onDisplay={value=>{void patchProfile({seriesDisplay:value}).catch(()=>setError('Could not save this series view.'))}} autoplay={!!active?.autoplayNext} onAutoplay={value=>{void patchProfile({autoplayNext:value}).catch(()=>setError('Could not save the autoplay choice.'))}} seasonMemory={seasonMemory.current} seriesKey={`${activeId}:${episodeQueue?.seriesId}`} key={episodeQueue?.seriesId} episodes={episodes.filter(item=>contentAllowed(active,item,!family.enabled||family.unlocked))} history={viewing.filter(entry=>contentAllowed(active,entry.item,!family.enabled||family.unlocked))} onPlay={item => { void open(item); }} onWatched={changeWatched} />}</View>);
   if (landing) return <TVHome loadStep={loadStep} favorites={(active?.favorites||[]).flatMap(id=>{const item=profileById.get(id)||items.find(entry=>entry.id===id);return item&&contentAllowed(active,item,!family.enabled||family.unlocked)?[item]:[]})} showChannelLogos={logos} profileName={active?.provider.name} items={items.filter(item=>contentAllowed(active,item,!family.enabled||family.unlocked))} recent={viewing.filter(entry=>!entry.hiddenFromRecents&&contentAllowed(active,entry.item,!family.enabled||family.unlocked)).map(entry=>({...entry,item:items.find(item=>item.id===entry.item.id)||(active?hydrateMedia(entry.item,active.provider):entry.item)}))} onRetry={()=>{forceRefresh.current=true;setRevision(value=>value+1)}} busy={busy} error={error||storageError} onPlay={item=>{void open(item)}} onLive={()=>{setLanding(false);setPage('live')}} onGuide={()=>{setLanding(false);setOverlay('guide')}} onAdd={add} onProfiles={()=>setOverlay('profiles')}/>;
@@ -497,13 +500,13 @@ function TVContent({ onReady, launchComplete }: { onReady: () => void; launchCom
   }} />
   {tvInfo&&playing.kind==='live'&&!minimized&&<TVInfoOverlay item={playing} profile={active} onClose={()=>setTVInfo(false)}/>}
   {minimized&&<View style={{position:'absolute',top:0,bottom:0,left:0,right:0,flexDirection:'row'}}><Pressable accessibilityRole="button" accessibilityLabel="Return to video" onPress={()=>{setMinimized(false);setFullscreen(true)}} style={{flex:1}}/><Pressable accessibilityRole="button" accessibilityLabel="Close mini player" onPress={closePlayer} style={{width:48,height:48,backgroundColor:colors.videoControl,alignItems:'center',justifyContent:'center'}}><Icon name="close" color={colors.onVideo}/></Pressable></View>}
-  </View>}{zapList&&playing?.kind==='live'&&!minimized&&<ChannelListOverlay channels={filtered.filter(item=>item.kind==='live')} current={playing.id} logos={logos} onPick={item=>{setZapList(false);if(item.id!==playing.id)void open(item);}}/>}{!!toast&&<View style={{position:'absolute',bottom:tvSafe.v,left:tvSafe.h,right:tvSafe.h,padding:16,borderRadius:16,backgroundColor:colors.panel}}><Text accessibilityLiveRegion="polite" style={u.body}>{toast}</Text></View>}</View>;
+  </View>}{zapList&&playing?.kind==='live'&&!minimized&&<ChannelListOverlay channels={zapChannels} current={playing.id} logos={logos} onPick={item=>{setZapList(false);if(item.id!==playing.id)void open(item);}}/>}{!!toast&&<View style={{position:'absolute',bottom:tvSafe.v,left:tvSafe.h,right:tvSafe.h,padding:16,borderRadius:16,backgroundColor:colors.panel}}><Text accessibilityLiveRegion="polite" style={u.body}>{toast}</Text></View>}</View>;
 }
 export default function TVApp() {
   const [fonts, fontError] = useFonts(fontAssets);
   const [ready, setReady] = useState(false); const [finished, setFinished] = useState(false);
   const fontsReady=fonts||!!fontError;
-  return <ThemeProvider><PlayerToolsProvider><FamilyProvider><NavigationMotionProvider><SafeAreaProvider><StatusBar hidden /><View style={{ flex: 1 }}><View style={{ flex: 1 }} pointerEvents={finished ? 'auto' : 'none'} importantForAccessibility={finished ? 'auto' : 'no-hide-descendants'}>{fontsReady?<TVContent onReady={() => setReady(true)} launchComplete={finished} />:<View style={{flex:1,backgroundColor:colors.videoBackdrop}}/>}</View>{!finished && <StartupSplash ready={fontsReady&&ready} onFinish={() => setFinished(true)} />}</View></SafeAreaProvider></NavigationMotionProvider></FamilyProvider></PlayerToolsProvider></ThemeProvider>;
+  return <ThemeProvider><PlayerToolsProvider><FamilyProvider><NavigationMotionProvider><SafeAreaProvider><StatusBar hidden /><View style={{ flex: 1 }}><View style={{ flex: 1 }} pointerEvents={finished ? 'auto' : 'none'} importantForAccessibility={finished ? 'auto' : 'no-hide-descendants'}><TVContent onReady={() => setReady(true)} launchComplete={finished} /></View>{!finished && <StartupSplash ready={fontsReady&&ready} onFinish={() => setFinished(true)} />}</View></SafeAreaProvider></NavigationMotionProvider></FamilyProvider></PlayerToolsProvider></ThemeProvider>;
 }
 const s = themedStyles(() => ({
   root: { flex: 1, flexDirection: 'row', padding: 16, gap: 16, backgroundColor: colors.bg },

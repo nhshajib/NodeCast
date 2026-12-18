@@ -18,6 +18,15 @@ export function editionFeatures(platform:DownloadPlatform,version:string):string
  return features[platform].map(([title,text])=>title==='Favorites, lists and history'?['Your favorites first','Keep a favorite live channel on Home, pin Live TV categories, build lists and resume recent viewing.']:title==='A lighter channel library'?[title,'Keep favorite Live TV categories first. Use a text list, enable logos or a grid, and hold OK or press Menu on a category to pin it.']:title==='Playback your way'?['Playback, in focus','Centered transport controls and a bottom timeline keep the picture clear. Audio, subtitles and supported player options stay close.']:title==='Your playlists, together'?[title,text+(platform==='tv'?'':' Pull to refresh Home or a library without leaving the screen.')]:[title,text]);
 }
 export function versionHighlights(platform:DownloadPlatform,version:string):string[]{
+ if(version==='1.0.5')return [
+  'M3U movie detection handles signed links and fragments while preserving the original playback URL. Refresh an existing playlist to apply the corrected grouping.',
+  'Profile edits retain lists and settings. Replacement profiles save before the old cache is removed.',
+  'Backup updates combine saved list items and reject profiles from a different provider.',
+  'Guide sources are checked before saving, repeated schedules are collapsed, and complete timeline windows remain visible.',
+  'Parental restrictions include multi-category series; cleared recent channels stay out of the player picker.',
+  platform==='tv'?'Saved channel launches ignore older requests, the player channel list follows the current channel scope, and search loads the required libraries.':'Saved-title playback ignores older requests, paused VLC starts show recovery controls, and Refresh episodes fetches an updated episode list.',
+ ];
+
  if(version==='1.0.4')return [
   'Clearer headings, consistent spacing and compact channel and Settings rows across phone, tablet and TV.',
   'Poster actions sit below artwork. Series pages have one title and visible option states; larger phone text uses readable library rows.',

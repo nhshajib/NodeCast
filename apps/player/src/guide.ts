@@ -22,11 +22,13 @@ function epoch(value: unknown, fallback: unknown): number | null {
 }
 export function parseProgrammes(value: unknown): Programme[] {
   if (!Array.isArray(value)) return [];
+  const slots = new Set<string>();
   return value.flatMap(row => {
     if (!row || typeof row !== 'object') return [];
     const start = epoch(row.start_timestamp, row.start);
     const end = epoch(row.stop_timestamp ?? row.end_timestamp, row.end);
     if (!start || !end || end <= start) return [];
+    const slot=JSON.stringify([start,end,row.title]); if(slots.has(slot))return []; slots.add(slot);
     return [{ id: String(row.id || `${start}-${end}`), title: guideText(row.title) || 'Untitled programme', description: guideText(row.description), start, end }];
   }).sort((a, b) => a.start - b.start);
 }

@@ -19,7 +19,7 @@ export function catalogRepository(): CatalogRepository | null {
   if (!repository) {
     let opening: Promise<SQLiteLike> | null = null;
     repository = new CatalogRepository(new SQLiteCatalogStore(() => {
-      if (!opening) opening = import('expo-sqlite').then(sqlite => sqlite.openDatabaseAsync('glowtv-catalog.db') as unknown as Promise<SQLiteLike>);
+      if (!opening) opening = import('expo-sqlite').then(sqlite => sqlite.openDatabaseAsync('glowtv-catalog.db') as unknown as Promise<SQLiteLike>).catch(error => { opening = null; throw error; });
       return opening;
     }));
   }
@@ -34,16 +34,13 @@ export async function readCatalog(profile: string, section: Section, provider: P
 const catalogWrites = new Map<string, Promise<void>>();
 export function writeCatalog(profile: string, section: Section, items: Media[]) {
   const repo = catalogRepository();
-  if (repo) {
-    const operation = (catalogWrites.get(profile) || Promise.resolve()).then(() => repo.save(profile, section, items).then(() => undefined)).catch(() => writeLegacy(profile, section, items));
-    catalogWrites.set(profile, operation.catch(() => {}));
-    return operation;
-  }
-  return writeLegacy(profile, section, items);
-}
-function writeLegacy(profile: string, section: Section, items: Media[]) {
-  const data = JSON.stringify(serializeCatalog(items));
-  const operation = (catalogWrites.get(profile) || Promise.resolve()).then(() => AsyncStorage.setItem(key(profile, section), data));
+  const operation = (catalogWrites.get(profile) || Promise.resolve()).then(async () => {
+    if (repo) {
+      try { await repo.save(profile, section, items); return; }
+      catch { /* Keep the usable legacy cache when SQLite is unavailable. */ }
+    }
+    await AsyncStorage.setItem(key(profile, section), JSON.stringify(serializeCatalog(items)));
+  });
   catalogWrites.set(profile, operation.catch(() => {}));
   return operation;
 }

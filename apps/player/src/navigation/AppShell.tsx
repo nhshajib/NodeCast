@@ -24,7 +24,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
     <StatusBar barStyle={isDarkTheme() ? 'light-content' : 'dark-content'} />
     <View style={{ flex: 1 }}>
       <View style={{ flex: 1 }} aria-hidden={!launchComplete} accessibilityElementsHidden={!launchComplete} importantForAccessibility={launchComplete ? 'auto' : 'no-hide-descendants'} pointerEvents={launchComplete ? 'auto' : 'none'}>
-        {fontsReady?<NodeCastProvider onReady={onReady} launchComplete={launchComplete}>{children}</NodeCastProvider>:<View style={{flex:1,backgroundColor:colors.videoBackdrop}}/>}
+        <NodeCastProvider onReady={onReady} launchComplete={launchComplete}>{children}</NodeCastProvider>
       </View>
       {!launchComplete && <StartupSplash ready={fontsReady&&dataReady} onFinish={onFinish} />}
     </View>

@@ -92,7 +92,7 @@ export function parseM3U(text: string, base: string): Media[] {
     } else if (line && !line.startsWith('#')) {
       try {
         const url = httpURL(line, base);
-        const kind: Section = /\.(mp4|mkv|mov|avi|m4v)(\?|$)/i.test(url) ? 'movies' : 'live';
+        const kind: Section = /\.(mp4|mkv|mov|avi|m4v)$/i.test(new URL(url).pathname) ? 'movies' : 'live';
         items.push({ id: `m3u:${opaqueID(url)}`, name: metadata?.name || 'Unnamed stream',
           group: groupOverride || metadata?.group || 'Uncategorized', epgId: metadata?.id, logo: metadata?.logo, url, kind, ...(Object.keys(streamHeaders).length ? { headers: { ...streamHeaders } } : {}) });
       } catch { /* Non-HTTP media is unsupported by the native player. */ }

@@ -117,3 +117,12 @@ test('sqlite: a large catalogue saves in batches and searches quickly', async ()
   assert.ok(page.total >= 1);
   assert.ok(elapsed < 2000, `search took ${Math.round(elapsed)} ms`);
 });
+
+test('SQLite initialization retries after a transient schema failure',async()=>{
+ let attempts=0;
+ const db={execAsync:async()=>{if(++attempts===1)throw Error('busy');},getFirstAsync:async()=>null};
+ const store=new SQLiteCatalogStore(async()=>db);
+ await assert.rejects(store.load('p','live'),/busy/);
+ assert.equal(await store.load('p','live'),null);
+ assert.ok(attempts>=2);
+});

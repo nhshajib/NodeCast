@@ -16,6 +16,7 @@ export function xmltvTime(value: string): number | null {
 export class XMLTVParser {
   private parser = new SaxesParser({ xmlns: false });
   private stack:string[]=[]; private text=''; private channel:GuideChannel|null=null; private programme:GuideProgramme|null=null;
+  private slots=new Set<string>();
   private bytes=0; private seen=0; private channels=new Map<string,GuideChannel>(); private programmes:GuideProgramme[]=[];
   private now:number; private lookbackDays:number;
   constructor(now=Date.now(),lookbackDays=1) {
@@ -37,7 +38,7 @@ export class XMLTVParser {
       if(name==='channel'&&this.channel){if(this.channel.id)this.channels.set(this.channel.id,this.channel);this.channel=null;if(this.channels.size>30000)throw new Error('Guide has too many channels. Use a filtered guide feed.');}
       if(name==='programme'){
         this.seen++;if(this.seen>1000000)throw new Error('Guide is too large. Use a filtered feed.');
-        const p=this.programme;if(p?.channel&&p.title&&p.end>this.now-this.lookbackDays*86400000&&p.start<this.now+3*86400000){this.programmes.push(p);if(this.programmes.length>150000)throw new Error('Guide window has too many programmes. Use a filtered feed.');}this.programme=null;
+        const p=this.programme;if(p?.channel&&p.title&&p.end>this.now-this.lookbackDays*86400000&&p.start<this.now+3*86400000){const slot=JSON.stringify([p.channel,p.start,p.end,p.title]);if(!this.slots.has(slot)){this.slots.add(slot);this.programmes.push(p);}if(this.programmes.length>150000)throw new Error('Guide window has too many programmes. Use a filtered feed.');}this.programme=null;
       }
       this.stack.pop();this.text='';
     });

@@ -281,7 +281,7 @@ function useNodeCastState(launchComplete: boolean, onReady: () => void) {
     const profileId = active.id;
     const forced = forceFetch.current; forceFetch.current = false;
     const needed: Section[] = provider.kind === 'm3u' ? ['live'] : focusedFavorites || organizeOpen
-      ? sections.map(s => s.id).filter(id => favoriteRef.current.some(key => key.startsWith(`${id}:`)))
+      ? sections.map(s => s.id).filter(id => [...favoriteRef.current,...(active.lists||[]).flatMap(list=>list.items)].some(key => key.startsWith(`${id}:`)))
       : focused === 'home' || focused === 'guide' ? ['live'] : focusedAll ? ['live', 'movies', 'series'] : [focusedSection];
     setLibraryError(''); setLibraryNotice('');
     const memory = cacheOwner.current === profileId ? { ...cacheRef.current } : {};
@@ -339,7 +339,7 @@ function useNodeCastState(launchComplete: boolean, onReady: () => void) {
       setLoading(false); setRefreshing(false);
     })();
     return () => controller.abort();
-  }, [provider, active?.id, demo, focused, focusedSection, focusedFavorites, revision, focusedAll, organizeOpen]);
+  }, [provider, active?.id, demo, focused, focusedSection, focusedFavorites, revision, focusedAll, organizeOpen, active?.lists]);
   const seriesPage = [...pages].reverse().find(entry => entry.page.type === 'series');
   const currentSeries = seriesPage?.page.type === 'series' ? seriesPage.page.item : null;
   useEffect(() => {
@@ -419,16 +419,17 @@ function useNodeCastState(launchComplete: boolean, onReady: () => void) {
       const items = await loadLibrary(normalized, 'live', controller.signal);
       if (controller.signal.aborted) return;
       const existing = editing || selecting;
-      const sameProvider = existing && ['kind', 'address', 'username', 'password'].every(key => existing.provider[key as keyof Provider] === normalized[key as keyof Provider]);
-      const nextProfile: Profile = { id: existing?.id || `profile-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 9)}`,
+      const sameProvider = existing && ['kind', 'address', 'username', 'password', 'localText'].every(key => existing.provider[key as keyof Provider] === normalized[key as keyof Provider]);
+      const nextProfile: Profile = { ...(sameProvider ? existing : {}), id: (sameProvider ? existing?.id : undefined) || `profile-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 9)}`,
         provider: normalized, createdAt: existing?.createdAt || new Date().toISOString(), favorites: sameProvider ? existing.favorites : [], hiddenGroups: sameProvider ? existing.hiddenGroups : [], tracks: existing?.tracks, library: sameProvider ? existing.library : undefined, guide: sameProvider ? existing.guide : undefined, restrictedGroups: sameProvider ? existing.restrictedGroups : undefined, displayFit: existing?.displayFit, channelPlayback: sameProvider ? existing.channelPlayback : undefined, liveFormat: sameProvider ? existing.liveFormat : 'auto', liveEngine: existing?.liveEngine };
-      if (existing && !sameProvider) { await clearProfileData(existing.id); browseMemory.current.delete(existing.id); }
+
       await updateVault(current => {
         if (controller.signal.aborted) throw new Error('Cancelled');
         if (!existing && current.profiles.length >= 30) throw new Error('Profile limit');
-        return { ...current, activeId: nextProfile.id, profiles: [...current.profiles.filter(p => p.id !== nextProfile.id), nextProfile] };
+        return { ...current, activeId: nextProfile.id, profiles: [...current.profiles.filter(p => p.id !== (existing?.id || nextProfile.id)), nextProfile] };
       });
       if (controller.signal.aborted || !alive.current) return;
+      if (existing && !sameProvider) { browseMemory.current.delete(existing.id); void clearProfileData(existing.id).catch(() => setMessage({text:'The old profile cache could not be removed.',tone:'error'})); }
       cacheOwner.current = nextProfile.id; fetchedAt.current = { live: Date.now() };
       setCache(normalized.kind === 'm3u' ? { live: items.filter(i => i.kind === 'live'), movies: items.filter(i => i.kind === 'movies'), series: [] } : { live: items });
       if (!sameProvider) { const empty = { profile: nextProfile.id, entries: [] as ViewingEntry[] }; activityRef.current = empty; setActivity(empty); }
@@ -462,7 +463,7 @@ function useNodeCastState(launchComplete: boolean, onReady: () => void) {
   }
   function removeViewing(id?: string) {
     if (demo) { setDemoActivity(entries => id ? entries.filter(entry => entry.item.id !== id) : []); return; }
-    if (!active) return;
+    if (!active || vaultRef.current.activeId !== active.id || activityRef.current.profile !== active.id) return;
     const entries = id ? activityRef.current.entries.filter(entry => entry.item.id !== id) : [];
     const next = { profile: active.id, entries }; activityRef.current = next; setActivity(next);
     void writeViewing(active.id, entries).catch(() => setMessage({text:'Could not update viewing history.',tone:'error'}));
@@ -476,7 +477,6 @@ function useNodeCastState(launchComplete: boolean, onReady: () => void) {
   async function launch(item: Media, startOver = false, destination: 'default' | 'internal' | 'external' = 'default') {
     if (!contentAllowed(active, item, !family.enabled || family.unlocked)) { family.request(); return; }
     const generation = ++launchGeneration.current; const owner = active?.id;
-    if (playerSession && playerSession.item.id !== item.id) { await playerStop.current?.(); if (generation !== launchGeneration.current || vaultRef.current.activeId !== owner) return; }
     let playable = item;
     if (!item.url && provider) {
       playable = hydrateMedia(item, provider);
@@ -484,14 +484,16 @@ function useNodeCastState(launchComplete: boolean, onReady: () => void) {
         setMessage({text:'Refreshing your playlist to open this saved title…',tone:'info'});
         try {
           const items = await loadLibrary(provider, 'live');
-          if (vaultRef.current.activeId !== owner) return;
+          if (generation !== launchGeneration.current || vaultRef.current.activeId !== owner) return;
           const match = items.find(candidate => candidate.id === item.id);
           if (!match?.url) { setMessage({text:'This title is no longer available in the provider’s playlist.',tone:'error'}); return; }
           playable = match; setMessage(null);
-        } catch { setMessage({text:'Connect to your provider to play a title from the saved library.',tone:'error'}); return; }
+        } catch { if (generation !== launchGeneration.current || vaultRef.current.activeId !== owner) return; setMessage({text:'Connect to your provider to play a title from the saved library.',tone:'error'}); return; }
       }
     }
     if (!playable.url) { setMessage({text:'This title has no playable stream. Refresh the playlist and try again.',tone:'error'}); return; }
+    if (!contentAllowed(active, playable, !family.enabled || family.unlocked)) { family.request(); return; }
+    if (playerSession && playerSession.item.id !== item.id) { await playerStop.current?.(); if (generation !== launchGeneration.current || vaultRef.current.activeId !== owner) return; }
     const options = resolvePlayback(active, item.id, preferences.player);
     playable = preparePlayback(playable, provider, options.format);
     const progress = viewing.find(entry => entry.item.id === item.id);
@@ -526,13 +528,13 @@ function useNodeCastState(launchComplete: boolean, onReady: () => void) {
   // ── Screens ───────────────────────────────────────────────────────────────
   const guideChannels = useMemo(() => allItems.filter(item => item.kind === 'live' && !hiddenGroups.includes(item.group)), [allItems, hiddenGroups]);
   const authorize = () => { if (family.enabled && !family.unlocked) { family.request(); return false; } return true; };
-  const renderGuide = (scrollRef?: React.Ref<unknown>,settingsOnly=false) => active ? <FullGuide settingsOnly={settingsOnly} onOpenSettings={()=>open({type:'guide-settings'})} onSettingsDone={back} listRef={scrollRef} onOpenProgramme={(item, programme) => open({ type: 'programme', item, programme })} onAuthorize={() => { if (family.enabled && !family.unlocked) { family.request(); return false; } return true; }} profile={active} channels={guideChannels} onPlay={item => { void launch(item); }} onSave={guide => updateVault(current => ({ ...current, profiles: current.profiles.map(profile => profile.id === active.id ? { ...profile, guide } : profile) }))} /> : <Empty icon="grid-outline" title="Your TV guide" message="Connect a playlist, then add its guide source to see schedules."><Button title="Connect playlist" onPress={() => addProfile()} /></Empty>;
+  const renderGuide = (scrollRef?: React.Ref<unknown>,settingsOnly=false) => active ? <FullGuide key={active.id} settingsOnly={settingsOnly} onOpenSettings={()=>open({type:'guide-settings'})} onSettingsDone={back} listRef={scrollRef} onOpenProgramme={(item, programme) => open({ type: 'programme', item, programme })} onAuthorize={() => { if (family.enabled && !family.unlocked) { family.request(); return false; } return true; }} profile={active} channels={guideChannels} onPlay={item => { void launch(item); }} onSave={guide => updateVault(current => ({ ...current, profiles: current.profiles.map(profile => profile.id === active.id ? { ...profile, guide } : profile) }))} /> : <Empty icon="grid-outline" title="Your TV guide" message="Connect a playlist, then add its guide source to see schedules."><Button title="Connect playlist" onPress={() => addProfile()} /></Empty>;
   const recentlyAdded = useMemo(() => { const since = Date.now() - 30 * 86400000; return allItems.filter(item => item.kind !== 'live' && !!item.added && item.added >= since && !hiddenGroups.includes(item.group)).sort((a, b) => b.added! - a.added!).slice(0, 10); }, [allItems, hiddenGroups]);
   const preview = saved.length ? saved.slice(0, 6) : demo ? [...demoLibrary.filter(i => i.kind === 'movies'), ...demoLibrary.filter(i => i.kind === 'live')].slice(0, 6) : allItems.slice(0, 6);
-  const renderHome = (scrollRef?: React.ComponentProps<typeof ScrollView>['ref']) => <HomeScreen scrollRef={scrollRef} active={active} demo={demo} loading={loading} refreshing={refreshing}
+  const renderHome = (scrollRef?: React.ComponentProps<typeof ScrollView>['ref']) => <HomeScreen key={demo ? 'demo' : active?.id || 'empty'} scrollRef={scrollRef} active={active} demo={demo} loading={loading} refreshing={refreshing}
     favoriteIds={favorites} onFavorite={toggleFavorite} onCategory={group => browse('live', group)} liveChannels={liveItems} preview={preview} savedCount={saved.length} error={libraryError}
     onRetry={refreshLibrary} onAdd={() => addProfile()} onDemo={startDemo}
-    recentlyAdded={recentlyAdded} continueWatching={continueWatching} recentChannels={recentChannels.map(entry => allItems.find(item => item.id === entry.item.id) || (provider ? hydrateMedia(entry.item, provider) : entry.item))} onResume={entry => { void launch(allItems.find(item => item.id === entry.item.id) || entry.item, false, 'internal'); }} onRemove={id => removeViewing(id)} onClearRecents={confirmClearRecents}
+    recentlyAdded={recentlyAdded} continueWatching={continueWatching} recentChannels={recentChannels.map(entry => mediaById.get(entry.item.id) || (provider ? hydrateMedia(entry.item, provider) : entry.item))} onResume={entry => { void launch(mediaById.get(entry.item.id) || entry.item, false, 'internal'); }} onRemove={id => removeViewing(id)} onClearRecents={confirmClearRecents}
     onBrowse={section => browse(section)} onSaved={openFavorites} onPlay={play}
   />;
   const wideSettings = windowWidth >= 900;
@@ -597,7 +599,7 @@ function useNodeCastState(launchComplete: boolean, onReady: () => void) {
         onToggleHidden={() => patchActive(profile => ({ hiddenItems: toggleHidden(profile.hiddenItems, page.item.id) }))}
         onPlaybackOptions={page.item.kind === 'live' ? () => open({ type: 'channel-options', item: page.item }) : undefined} />;
       case 'channel-options': return <ChannelPlaybackOptions key={page.item.id} value={active?.channelPlayback?.[page.item.id]} onSave={value => saveChannelOptions(page.item, value)} />;
-      case 'series': return episodeLoading ? <LibrarySkeleton label="Loading episodes"/> : episodeError ? <Empty icon="alert-circle-outline" title="Couldn’t load episodes" message={episodeError}><Button title="Try again" onPress={()=>{setEpisodeError('');setEpisodeRetry(value=>value+1)}}/></Empty> : <SeriesEpisodes display={active?.seriesDisplay} onDisplay={value => { void patchActive(() => ({ seriesDisplay: value })).catch(() => setMessage({ text: 'Couldn’t save this series view.', tone: 'error' })); }} autoplay={!!active?.autoplayNext} onAutoplay={value => { void patchActive(() => ({ autoplayNext: value })).catch(() => setMessage({ text: 'Couldn’t save the autoplay choice.', tone: 'error' })); }} onRefresh={() => setEpisodeRetry(value => value + 1)} refreshing={episodeLoading} series={page.item} seasonMemory={seasonMemory.current} seriesKey={`${active?.id}:${page.item.id}`} key={page.item.id} episodes={episodes.filter(item => contentAllowed(active, item, !family.enabled || family.unlocked))} history={viewing} onPlay={item => { void launch(item); }} onWatched={changeWatched} />;
+      case 'series': return episodeLoading ? <LibrarySkeleton label="Loading episodes"/> : episodeError ? <Empty icon="alert-circle-outline" title="Couldn’t load episodes" message={episodeError}><Button title="Try again" onPress={()=>{setEpisodeError('');setEpisodeRetry(value=>value+1)}}/></Empty> : <SeriesEpisodes display={active?.seriesDisplay} onDisplay={value => { void patchActive(() => ({ seriesDisplay: value })).catch(() => setMessage({ text: 'Couldn’t save this series view.', tone: 'error' })); }} autoplay={!!active?.autoplayNext} onAutoplay={value => { void patchActive(() => ({ autoplayNext: value })).catch(() => setMessage({ text: 'Couldn’t save the autoplay choice.', tone: 'error' })); }} onRefresh={() => { setEpisodeQueue(null); setEpisodeRetry(value => value + 1); }} refreshing={episodeLoading} series={page.item} seasonMemory={seasonMemory.current} seriesKey={`${active?.id}:${page.item.id}`} key={page.item.id} episodes={episodes.filter(item => contentAllowed(active, item, !family.enabled || family.unlocked))} history={viewing} onPlay={item => { void launch(item); }} onWatched={changeWatched} />;
       case 'details': {
         const resume = resumePosition(viewing.find(item => item.item.id === page.item.id));
         return <ScrollView contentContainerStyle={u.content} contentInsetAdjustmentBehavior="automatic"><View style={{ alignItems: 'center', paddingVertical: 24 }}><View style={{ width: 168, height: 232, borderRadius: 21, overflow: 'hidden' }}><Artwork item={page.item} poster /></View></View><View style={{ gap: 8 }}><H1 style={u.h1}>{page.item.name}</H1><View style={u.between}><Text style={u.body}>{page.item.group}{page.item.rating ? ` · ${page.item.rating}` : ''}</Text><Pressable accessibilityRole="button" accessibilityLabel={favorites.includes(page.item.id) ? 'Remove movie from favorites' : 'Save movie to favorites'} onPress={() => toggleFavorite(page.item)} style={{ minWidth: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center' }}><Icon name={favorites.includes(page.item.id) ? 'heart' : 'heart-outline'} color={colors.link} /></Pressable></View></View><Button title={resume ? `Resume in GlowTV · ${timeLabel(resume)}` : 'Play movie'} icon="play" onPress={() => { void launch(page.item, false, resume ? 'internal' : 'default'); }} />{resume > 0 && <Pressable accessibilityRole="button" onPress={() => { void launch(page.item, true); }} style={[s.textAction, { alignSelf: 'center' }]}><Text style={u.link}>Start over</Text></Pressable>}<Button title="Choose another player" variant="secondary" onPress={() => { void launch(page.item, false, 'external'); }} /><View style={{ gap: 8 }}><Text style={u.label}>About this title</Text><Text style={u.body}>{page.item.description || 'No description was provided by this playlist.'}</Text></View><Text style={u.small}>{demo ? 'Public sample film · Demo library' : `From ${active?.provider.name || 'your playlist'}`}</Text></ScrollView>;

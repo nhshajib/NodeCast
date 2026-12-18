@@ -89,3 +89,18 @@ test('already cancelled requests are stopped', async t => {
   const controller = new AbortController(); controller.abort();
   await assert.rejects(authenticate(provider, controller.signal), /cancelled/);
 });
+
+test('M3U classification uses only pathname and preserves signed URLs and headers', () => {
+  const cases = [['movie.mp4#t=20','movies'],['movie.mkv#chapter','movies'],['live.m3u8?title=a.mp4','live'],['FILM.MP4?sig=a%2Fb#part','movies'],['My%20Film.mkv','movies'],['live?token=movie.mp4','live'],['no-extension','live']];
+  for (const [path,kind] of cases) {
+    const item=parseM3U(`#EXTM3U\n#EXTINF:-1,Fixture\n#EXTVLCOPT:http-user-agent=Fixture\n${path}`,base)[0];
+    assert.equal(item.kind,kind,path); assert.equal(item.url,new URL(path,base).href); assert.equal(item.headers['User-Agent'],'Fixture');
+  }
+});
+test('M3U malformed and duplicate entries cannot corrupt mixed large playlists', () => {
+  for (const count of [1000,10000,50000,100000]) {
+    const lines=Array.from({length:count},(_,i)=>`#EXTINF:-1,Title ${i}\nhttps://fixture.invalid/${i}.${i%2?'mp4':'m3u8'}`);
+    const items=parseM3U('#EXTM3U\nfile:///bad\nhttp://[broken\n'+lines.join('\n')+'\n'+lines[0],base);
+    assert.equal(items.length,count); assert.equal(items.filter(i=>i.kind==='movies').length,count/2);
+  }
+});

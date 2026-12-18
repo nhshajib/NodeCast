@@ -1,0 +1,16 @@
+{
+  "source": "595db5692ba7bf349ead021d14fcef9a09512871",
+  "androidBuild": 49691380372,
+  "androidBuildResult": "success",
+  "tvDesign": 49693809994,
+  "tvDesignJobResult": "success",
+  "mobileDesignInitial": 49693809994,
+  "mobileDesignInitialJobResult": "failure",
+  "mobileDesignRetry": 49694677726,
+  "mobileDesignRetryJobResult": "success",
+  "tvFull": 49693813048,
+  "tvFullJobResult": "failure",
+  "tvFullFailure": "Remote could not reach Archive Fixture across an initially blank timeline window. Fixed in 423b370.",
+  "iPhoneBuild": 49691400353,
+  "iPhoneResult": "cancelled after runtime source changed; not release evidence"
+}

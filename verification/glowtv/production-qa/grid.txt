@@ -1,0 +1,1 @@
+PASS: 524 style properties use the 8px grid, including conditional branches; only artwork/thumb centering geometry is excluded.

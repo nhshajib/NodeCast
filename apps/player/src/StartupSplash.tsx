@@ -87,7 +87,7 @@ export default function StartupSplash({ready,onFinish,nativeHandoff=true}:{ready
   <StatusBar hidden/>
   <Image accessible={false} source={reduced||failed||videoEnded?(landscape?landscapeStill:portraitStill):(landscape?landscapeFirst:portraitFirst)} resizeMode="contain" style={StyleSheet.absoluteFill} onLoad={()=>setPosterReady(true)} onError={()=>setPosterReady(true)}/>
   {reduced===false&&!failed&&!videoEnded&&<LaunchBoundary onError={onError}><LaunchVideo source={landscape?landscapeVideo:portraitVideo} active={laidOut} onFrame={onFrame} onDone={onDone} onError={onError}/></LaunchBoundary>}
-  {introDone&&!ready&&<View style={[s.status,{bottom:Math.max(insets.bottom,24)}]}><ActivityIndicator color={colors.onVideo}/><Text style={{color:colors.onVideo}}>Loading your saved library…</Text></View>}
+  {((introDone&&!ready)||(!frameReady&&!videoEnded&&!reduced))&&<View style={[s.status,{bottom:Math.max(insets.bottom,24)}]}><ActivityIndicator color={colors.onVideo}/><Text style={{color:colors.onVideo}}>Loading your saved library…</Text></View>}
  </Animated.View>;
 }
 const s=StyleSheet.create({root:{position:'absolute',top:0,bottom:0,left:0,right:0,zIndex:1000,backgroundColor:colors.videoBackdrop},status:{position:'absolute',left:24,right:24,alignItems:'center',gap:8}});

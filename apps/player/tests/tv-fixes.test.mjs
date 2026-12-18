@@ -68,3 +68,14 @@ test('playback failures name 404s, region blocks and stalls, and none retry auto
   assert.match(failureMessage('stalled'), /15 seconds/);
   for (const kind of ['missing', 'stalled', 'access']) assert.equal(recoveryDelay(0, kind), null);
 });
+
+test('restricted series categories remain blocked in episodes and catalogue results',()=>{
+ const item={id:'episode:1',name:'Fixture',group:'Season 1',accessGroup:'Family;Adult',kind:'series',position:0};
+ assert.equal(contentAllowed({restrictedGroups:['Adult']},item,false),false);
+ assert.equal(runQuery([item],{profile:'p',section:'series',restrictedGroups:['Adult']},'s').total,0);
+ assert.equal(contentAllowed({restrictedGroups:['Adult']},item,true),true);
+});
+test('malformed encoded artwork is discarded without aborting other logos',()=>{
+ assert.equal(safeLogo('https://fixture.invalid/%FF.png'),undefined);
+ assert.deepEqual(logoMap([{id:'bad',logo:'https://fixture.invalid/%FF.png'},{id:'good',logo:'https://fixture.invalid/good.png'}]),{good:'https://fixture.invalid/good.png'});
+});
