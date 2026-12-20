@@ -1,5 +1,9 @@
 # GlowTV changes
 
+## 1.0.6 — December 20, 2026
+
+Build 10008. Home prioritizes playlist setup and groups live channels by their individual categories. Loading placeholders match the library layout. TV Home shows available artwork and gives longer titles two lines.
+
 ## 1.0.5 — December 18, 2026
 
 Build 10007. Stable releases for iPhone, iPad, Android phone, Android TV and Fire TV.
