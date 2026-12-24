@@ -2,16 +2,16 @@
 
 [← Edition guide](README.md) · [All version history](CHANGELOG.md)
 
-## Current published version: 1.0.5
+## Current published version: 1.0.6
 
-- [**Direct GitHub download — GlowTV.apk**](https://github.com/nhshajib/NodeCast/releases/download/glowtv-v1.0.5/GlowTV.apk)
-- [Release page and version-specific changelog](https://github.com/nhshajib/NodeCast/releases/tag/glowtv-v1.0.5)
-- [Checksum file](https://github.com/nhshajib/NodeCast/releases/download/glowtv-v1.0.5/GlowTV.apk.sha256)
-- Published: 2026-12-18
+- [**Direct GitHub download — GlowTV.apk**](https://github.com/nhshajib/NodeCast/releases/download/glowtv-v1.0.6/GlowTV.apk)
+- [Release page and version-specific changelog](https://github.com/nhshajib/NodeCast/releases/tag/glowtv-v1.0.6)
+- [Checksum file](https://github.com/nhshajib/NodeCast/releases/download/glowtv-v1.0.6/GlowTV.apk.sha256)
+- Published: 2026-12-20
 - Status: Stable release
 - Size: 242,153,353 bytes (230.9 MiB)
 - Minimum OS: Android API 24 or later
-- SHA-256: `a4f311ba36c3d4013915a682f82537b8b9c51b1946a430604cad55250d779c4a`
+- SHA-256: `86b96f324cc9e36119a191e2eaf51a35565b7952e0b058553cf29ea75fca2f1c`
 
 This is a published GlowTV binary.
 
@@ -24,14 +24,10 @@ This is a published GlowTV binary.
 - **Playback, in focus:** Centered transport controls and a bottom timeline keep the picture clear. Audio, subtitles and supported player options stay close.
 - **Take your settings with you:** Export and import an encrypted backup of profiles and preferences. Use family controls for protected categories.
 
-## What changed in 1.0.5
+## What changed in 1.0.6
 
-- M3U movie detection handles signed links and fragments while preserving the original playback URL. Refresh an existing playlist to apply the corrected grouping.
-- Profile edits retain lists and settings. Replacement profiles save before the old cache is removed.
-- Backup updates combine saved list items and reject profiles from a different provider.
-- Guide sources are checked before saving, repeated schedules are collapsed, and complete timeline windows remain visible.
-- Parental restrictions include multi-category series; cleared recent channels stay out of the player picker.
-- Saved-title playback ignores older requests, paused VLC starts show recovery controls, and Refresh episodes fetches an updated episode list.
+- Before a playlist is connected, Home focuses on setup. A connected Home without a favorite channel gives the greeting more prominence.
+- Loading placeholders match the row or poster layout and adjust to the available width. They follow the reduced-motion setting.
 
 Install the correct edition over your existing app to retain local profiles. Android does not require weekly signing renewal.
 

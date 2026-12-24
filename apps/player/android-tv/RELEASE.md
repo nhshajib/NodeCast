@@ -1,3 +1,11 @@
+# GlowTV 1.0.6 · build 10008 · 2026-12-20
+
+- Before you connect a playlist, Home puts Add your playlist first.
+- TV shelves show bundled artwork or provider images when available. Live channels follow your logo preference.
+- Long titles in Home shelves can wrap onto a second line.
+
+[Stable release](https://github.com/nhshajib/NodeCast/releases/tag/glowtv-v1.0.6) · [Download details](DOWNLOADS.md)
+
 # GlowTV 1.0.5 · build 10007 · December 18, 2026
 
 - M3U movie detection handles signed links and fragments while preserving the original playback URL. Refresh an existing playlist to apply the corrected grouping.

@@ -2,16 +2,16 @@
 
 [← Edition guide](README.md) · [All version history](CHANGELOG.md)
 
-## Current published version: 1.0.5
+## Current published version: 1.0.6
 
-- [**Direct GitHub download — GlowTV-TV.apk**](https://github.com/nhshajib/NodeCast/releases/download/glowtv-v1.0.5/GlowTV-TV.apk)
-- [Release page and version-specific changelog](https://github.com/nhshajib/NodeCast/releases/tag/glowtv-v1.0.5)
-- [Checksum file](https://github.com/nhshajib/NodeCast/releases/download/glowtv-v1.0.5/GlowTV-TV.apk.sha256)
-- Published: 2026-12-18
+- [**Direct GitHub download — GlowTV-TV.apk**](https://github.com/nhshajib/NodeCast/releases/download/glowtv-v1.0.6/GlowTV-TV.apk)
+- [Release page and version-specific changelog](https://github.com/nhshajib/NodeCast/releases/tag/glowtv-v1.0.6)
+- [Checksum file](https://github.com/nhshajib/NodeCast/releases/download/glowtv-v1.0.6/GlowTV-TV.apk.sha256)
+- Published: 2026-12-20
 - Status: Stable release
 - Size: 240,601,983 bytes (229.5 MiB)
 - Minimum OS: Android API 24 or later
-- SHA-256: `bed51275454e8418b2785bfba4331ef47bf909f029b1c72fc7d6874b5c70e4ec`
+- SHA-256: `f332d4d6a0ec96257c751b8e7ddec283e3dcc8adb207bd5bcc35bd6256d02a68`
 
 This is a published GlowTV binary.
 
@@ -24,14 +24,11 @@ This is a published GlowTV binary.
 - **A lighter channel library:** Keep favorite Live TV categories first. Use a text list, enable logos or a grid, and hold OK or press Menu on a category to pin it.
 - **Take your settings with you:** Export and import an encrypted backup of profiles and preferences. Use family controls for protected categories.
 
-## What changed in 1.0.5
+## What changed in 1.0.6
 
-- M3U movie detection handles signed links and fragments while preserving the original playback URL. Refresh an existing playlist to apply the corrected grouping.
-- Profile edits retain lists and settings. Replacement profiles save before the old cache is removed.
-- Backup updates combine saved list items and reject profiles from a different provider.
-- Guide sources are checked before saving, repeated schedules are collapsed, and complete timeline windows remain visible.
-- Parental restrictions include multi-category series; cleared recent channels stay out of the player picker.
-- Saved channel launches ignore older requests, the player channel list follows the current channel scope, and search loads the required libraries.
+- Before you connect a playlist, Home puts Add your playlist first.
+- TV shelves show bundled artwork or provider images when available. Live channels follow your logo preference.
+- Long titles in Home shelves can wrap onto a second line.
 
 Install the correct edition over your existing app to retain local profiles. Android does not require weekly signing renewal.
 

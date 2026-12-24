@@ -18,6 +18,15 @@ export function editionFeatures(platform:DownloadPlatform,version:string):string
  return features[platform].map(([title,text])=>title==='Favorites, lists and history'?['Your favorites first','Keep a favorite live channel on Home, pin Live TV categories, build lists and resume recent viewing.']:title==='A lighter channel library'?[title,'Keep favorite Live TV categories first. Use a text list, enable logos or a grid, and hold OK or press Menu on a category to pin it.']:title==='Playback your way'?['Playback, in focus','Centered transport controls and a bottom timeline keep the picture clear. Audio, subtitles and supported player options stay close.']:title==='Your playlists, together'?[title,text+(platform==='tv'?'':' Pull to refresh Home or a library without leaving the screen.')]:[title,text]);
 }
 export function versionHighlights(platform:DownloadPlatform,version:string):string[]{
+ if(version==='1.0.6')return platform==='tv'?[
+  'Before you connect a playlist, Home puts Add your playlist first.',
+  'TV shelves show bundled artwork or provider images when available. Live channels follow your logo preference.',
+  'Long titles in Home shelves can wrap onto a second line.',
+ ]:[
+  'Before a playlist is connected, Home focuses on setup. A connected Home without a favorite channel gives the greeting more prominence.',
+  ...(platform==='ios'?['Home shortcuts open individual categories, including channels that belong to more than one.']:[]),
+  'Loading placeholders match the row or poster layout and adjust to the available width. They follow the reduced-motion setting.',
+ ];
  if(version==='1.0.5')return [
   'M3U movie detection handles signed links and fragments while preserving the original playback URL. Refresh an existing playlist to apply the corrected grouping.',
   'Profile edits retain lists and settings. Replacement profiles save before the old cache is removed.',

@@ -1,8 +1,8 @@
 {
-  "workflow": "https://github.com/nhshajib/NodeCast/actions/runs/49699023442",
-  "source": "423b37020cdd0ebdfd9b97e90df40aaa81f600d1",
+  "workflow": "https://github.com/nhshajib/NodeCast/actions/runs/50642553661",
+  "source": "c7e3a15f488001d84df2d0f72c61297595112352",
   "capture": "android-player.png",
-  "sha256": "ac460fff28218c36e54564c401f6838e00bfcb6516a9666e61d846c49d8e2b00",
+  "sha256": "e585bedca7f40b108fc4db797758c090660ce87023c6b7500da04ec0bd0baa72",
   "greenVideoBandFraction": 0.047337147887323947,
   "darkSceneRegionFraction": 1.0,
   "darkSceneNormalizedBounds": [

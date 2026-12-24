@@ -1,20 +1,20 @@
 {
-  "assetId": 898877981,
+  "assetId": 933044792,
   "downloadCount": 0,
-  "version": "1.0.5",
-  "tag": "ios-v1.0.5",
-  "publishedAt": "2026-12-18T02:00:35Z",
-  "source": "https://github.com/nhshajib/NodeCast/releases/tag/ios-v1.0.5",
+  "version": "1.0.6",
+  "tag": "ios-v1.0.6",
+  "publishedAt": "2026-12-24T07:31:43Z",
+  "source": "https://github.com/nhshajib/NodeCast/releases/tag/ios-v1.0.6",
   "prerelease": false,
   "legacy": false,
-  "file": "GlowTV-1.0.5-unsigned.ipa",
-  "url": "https://github.com/nhshajib/NodeCast/releases/download/ios-v1.0.5/GlowTV-1.0.5-unsigned.ipa",
-  "size": 33036492,
-  "sha256": "81de6b59e08969fc086a044f8ea1d7088a2a3f8589250382963ebd2ecc15311d",
-  "checksumUrl": "https://github.com/nhshajib/NodeCast/releases/download/ios-v1.0.5/SHA256SUMS.txt",
+  "file": "GlowTV-1.0.6-unsigned.ipa",
+  "url": "https://github.com/nhshajib/NodeCast/releases/download/ios-v1.0.6/GlowTV-1.0.6-unsigned.ipa",
+  "size": 33037020,
+  "sha256": "4e9dbc60a6fc053cbea1743d256386df6d28146eb96f6baa440908eed2264c13",
+  "checksumUrl": "https://github.com/nhshajib/NodeCast/releases/download/ios-v1.0.6/SHA256SUMS.txt",
   "minimumOS": "iOS 16.4 or later",
-  "previousDownloadCount": 46,
-  "checkedAt": "2026-12-18T02:00:41.954307+00:00",
+  "previousDownloadCount": 59,
+  "checkedAt": "2026-12-24T07:31:51.537144+00:00",
   "edition": "ios",
   "features": [
     {
@@ -43,11 +43,8 @@
     }
   ],
   "changes": [
-    "M3U movie detection handles signed links and fragments while preserving the original playback URL. Refresh an existing playlist to apply the corrected grouping.",
-    "Profile edits retain lists and settings. Replacement profiles save before the old cache is removed.",
-    "Backup updates combine saved list items and reject profiles from a different provider.",
-    "Guide sources are checked before saving, repeated schedules are collapsed, and complete timeline windows remain visible.",
-    "Parental restrictions include multi-category series; cleared recent channels stay out of the player picker.",
-    "Saved-title playback ignores older requests, paused VLC starts show recovery controls, and Refresh episodes fetches an updated episode list."
+    "Before a playlist is connected, Home focuses on setup. A connected Home without a favorite channel gives the greeting more prominence.",
+    "Home shortcuts open individual categories, including channels that belong to more than one.",
+    "Loading placeholders match the row or poster layout and adjust to the available width. They follow the reduced-motion setting."
   ]
 }

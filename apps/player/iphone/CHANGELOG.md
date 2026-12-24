@@ -1,5 +1,13 @@
 # iPhone version history
 
+## GlowTV 1.0.6 · build 10008 · 2026-12-24
+
+- Before a playlist is connected, Home focuses on setup. A connected Home without a favorite channel gives the greeting more prominence.
+- Home shortcuts open individual categories, including channels that belong to more than one.
+- Loading placeholders match the row or poster layout and adjust to the available width. They follow the reduced-motion setting.
+
+[Stable release](https://github.com/nhshajib/NodeCast/releases/tag/ios-v1.0.6) · [Download details](DOWNLOADS.md)
+
 ## GlowTV 1.0.5 · build 10007 · December 18, 2026
 
 - M3U movie detection handles signed links and fragments while preserving the original playback URL. Refresh an existing playlist to apply the corrected grouping.
