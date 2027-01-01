@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-24T07:31:51.537144+00:00",
+  "checkedAt": "2027-01-01T21:51:56.538Z",
   "platforms": {
     "ios": {
       "assetId": 933044792,
@@ -19,21 +19,21 @@
       "previousDownloadCount": 59
     },
     "android": {
-      "assetId": 911346870,
-      "downloadCount": 2,
-      "version": "1.0.6",
-      "tag": "glowtv-v1.0.6",
-      "publishedAt": "2026-12-20T15:46:43Z",
-      "source": "https://github.com/nhshajib/NodeCast/releases/tag/glowtv-v1.0.6",
+      "assetId": 986077469,
+      "downloadCount": 0,
+      "version": "1.0.7",
+      "tag": "android-v1.0.7",
+      "publishedAt": "2027-01-01T21:51:10Z",
+      "source": "https://github.com/nhshajib/NodeCast/releases/tag/android-v1.0.7",
       "prerelease": false,
       "legacy": false,
       "file": "GlowTV.apk",
-      "url": "https://github.com/nhshajib/NodeCast/releases/download/glowtv-v1.0.6/GlowTV.apk",
-      "size": 242153353,
-      "sha256": "86b96f324cc9e36119a191e2eaf51a35565b7952e0b058553cf29ea75fca2f1c",
-      "checksumUrl": "https://github.com/nhshajib/NodeCast/releases/download/glowtv-v1.0.6/GlowTV.apk.sha256",
+      "url": "https://github.com/nhshajib/NodeCast/releases/download/android-v1.0.7/GlowTV.apk",
+      "size": 242161545,
+      "sha256": "2b9d6206753c38e14e8db68ae021798d5ddef4157107a0bf41fed72a5cfe9cee",
+      "checksumUrl": "https://github.com/nhshajib/NodeCast/releases/download/android-v1.0.7/GlowTV.apk.sha256",
       "minimumOS": "Android API 24 or later",
-      "previousDownloadCount": 74
+      "previousDownloadCount": 83
     },
     "tv": {
       "assetId": 911346866,

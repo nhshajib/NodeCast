@@ -18,6 +18,11 @@ export function editionFeatures(platform:DownloadPlatform,version:string):string
  return features[platform].map(([title,text])=>title==='Favorites, lists and history'?['Your favorites first','Keep a favorite live channel on Home, pin Live TV categories, build lists and resume recent viewing.']:title==='A lighter channel library'?[title,'Keep favorite Live TV categories first. Use a text list, enable logos or a grid, and hold OK or press Menu on a category to pin it.']:title==='Playback your way'?['Playback, in focus','Centered transport controls and a bottom timeline keep the picture clear. Audio, subtitles and supported player options stay close.']:title==='Your playlists, together'?[title,text+(platform==='tv'?'':' Pull to refresh Home or a library without leaving the screen.')]:[title,text]);
 }
 export function versionHighlights(platform:DownloadPlatform,version:string):string[]{
+ if(platform==='android' && version==='1.0.7')return [
+  'Home shows a notice when a newer stable phone release is available. You can also choose Check for updates in Settings.',
+  'The welcome screen adapts to landscape and larger text. Larger controls and clearer screen reader labels make browsing easier.',
+  'The demo library is clearly labeled. Leave demo is beside the active profile in Settings.',
+ ];
  if(version==='1.0.6')return platform==='tv'?[
   'Before you connect a playlist, Home puts Add your playlist first.',
   'TV shelves show bundled artwork or provider images when available. Live channels follow your logo preference.',

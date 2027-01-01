@@ -152,7 +152,7 @@
       },
       {
         "title": "Install the player",
-        "text": "Tap Install and wait for completion.",
+        "text": "If GlowTV is already installed, choose Update to keep your playlists and profiles. Choose Install only for a first installation. If Android reports a signature conflict, stop and back up your data before changing anything.",
         "result": "You can choose Open. Turn off the source permission afterwards if you no longer need it."
       }
     ]
@@ -418,6 +418,10 @@
         "The app stores provider details on your device. Sensitive profile data uses platform secure storage where available. Playback contacts the server you configure; that provider can see your connection and requests."
       ],
       [
+        "Android update checks",
+        "Starting with version 1.0.7, the phone app checks GitHub for stable releases when you open the app and periodically when you return. You can also check in Settings. GitHub receives normal connection information such as your IP address. The check sends no playlist, provider login or viewing history. You choose whether to download and install the APK."
+      ],
+      [
         "Network and public IP checks",
         "If your installed version includes public IP and location checks, they contact an external service and reveal your public address to it. An IP comparison does not verify that a VPN is connected or that traffic is encrypted."
       ],
@@ -434,7 +438,7 @@
         "Remove a profile in the app to remove it from this device. Remove your exported backup files separately. Ask privacy questions at support@glowtv.app."
       ]
     ],
-    "updated": "2026-11-21"
+    "updated": "2027-01-01"
   },
   {
     "path": "terms",

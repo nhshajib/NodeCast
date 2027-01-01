@@ -1,5 +1,14 @@
 # Android mobile version history
 
+## GlowTV 1.0.7 · build 10009 · 2027-01-01
+
+- Open the official APK and choose Update. The Android 15 emulator kept the active playlist when upgrading from 1.0.6.
+- Home now announces newer stable phone releases. Use Settings → Check for updates to check manually.
+- The welcome screen fits landscape and larger text. Demo content has clearer labels and larger controls.
+- The separate V2 preview uses another app ID. Transfer your data using an encrypted backup before removing it.
+
+[Stable release](https://github.com/nhshajib/NodeCast/releases/tag/android-v1.0.7) · [Download details](DOWNLOADS.md)
+
 ## GlowTV 1.0.6 · build 10008 · 2026-12-20
 
 - Before a playlist is connected, Home focuses on setup. A connected Home without a favorite channel gives the greeting more prominence.
