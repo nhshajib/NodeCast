@@ -30,7 +30,7 @@ def find(label, timeout=15, scroll=False):
   if label in ['Profile name','Server address','Username','Password','XMLTV URL','New six-digit PIN','Confirm PIN','Family PIN','Find category to protect','Backup password','Confirm backup password']: nodes=[n for n in nodes if n.get('class')=='android.widget.EditText']
   nodes.sort(key=lambda n:((n.get('content-desc') or '').casefold()!=label.casefold() and (n.get('text') or '').casefold()!=label.casefold(),n.get('clickable')!='true'))
   foreground_connect=not REMOTE and label=='Connect playlist' and any(n.get('class')=='android.widget.EditText' and n.get('content-desc')=='Profile name' for n in root.iter('node'))
-  foreground_welcome=not REMOTE and label in ['Get started','Explore demo'] and any(n.get('content-desc')=='Get started' and n.get('clickable')=='true' for n in root.iter('node'))
+  foreground_welcome=not REMOTE and label in ['Get started','Add playlist','Explore demo'] and any(n.get('content-desc') in ['Get started','Explore demo'] and n.get('clickable')=='true' for n in root.iter('node'))
   if foreground_connect or foreground_welcome:
    # Native sheets and Welcome retain Home below them. Use the foreground
    # action, not Home's identically named action or its covered tab bar.

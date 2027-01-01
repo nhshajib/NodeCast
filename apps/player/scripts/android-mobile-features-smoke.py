@@ -28,9 +28,15 @@ def wait_for_pin(label):
  started=time.monotonic();find(label,timeout=180)
  print(f'PIN UI wait ({label}): {time.monotonic()-started:.1f}s',flush=True)
 try:
+ def describe_setup():
+  print([(n.get('content-desc') or n.get('text'),n.get('bounds')) for n in dump().iter('node') if n.get('content-desc') or n.get('text')],flush=True)
+ describe_setup()
  click('Add playlist')
- # First-run setup opens the provider form directly; later sessions use Add playlist.
- if not any(n.get('class')=='android.widget.EditText' and n.get('content-desc')=='Profile name' for n in dump().iter('node')):click('Add playlist')
+ try:
+  find('Profile name',timeout=25)
+ except RuntimeError:
+  describe_setup()
+  raise
  for label,value in [('Profile name','PhoneTest'),('Server address','http://10.0.2.2:9090'),('Username','example'),('Password','example')]:text(label,value,submit=label!='Password')
  click('Connect playlist',True);find('Home');OUT.joinpath('emulator-mobile-home.png').write_bytes(subprocess.check_output(['adb','exec-out','screencap','-p']));click('Live');find('Open Phone Test Channel')
  click('Guide');click('Add full TV guide');text('XMLTV URL','http://10.0.2.2:9090/guide.xml',submit=False);click('Save and refresh guide',True);find('Phone Guide Match',timeout=45)
