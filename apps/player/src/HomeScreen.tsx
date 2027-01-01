@@ -1,3 +1,4 @@
+import AndroidUpdate from './AndroidUpdate';
 import {mobileAndroid} from './theme';
 import {favoriteLiveChannel,homeGreeting} from './homePresentation';
 import {categoryList, groupLabel} from './groups';
@@ -41,6 +42,7 @@ export default function HomeScreen(p: Props) {
   const liveGroups = useMemo(() => androidDesign ? [] : categoryList(p.liveChannels.map(item => item.group)).slice(0, 6), [p.liveChannels]);
   const live = p.liveChannels.slice(0, wide ? 6 : 4);
   return <ScrollView ref={p.scrollRef} testID="home-content" refreshControl={<RefreshControl refreshing={p.refreshing} onRefresh={p.onRetry} enabled={connected&&!p.demo&&!p.loading} tintColor={colors.link} colors={[colors.link]}/>} showsVerticalScrollIndicator={false} contentContainerStyle={[u.content, { paddingTop: 8, gap: 24 }, wide && { maxWidth: 1120, paddingHorizontal: 24 }]}>
+    {mobileAndroid && <AndroidUpdate/>}
 
 
 

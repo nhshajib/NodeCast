@@ -1,3 +1,4 @@
+import AndroidUpdate from '../AndroidUpdate';
 import {adjacentChannel} from '../channelNavigation';
 import {createRankedSearch} from '../catalogQuery';
 import {categoryList,matchesAny} from '../groups';
@@ -551,6 +552,7 @@ function useNodeCastState(launchComplete: boolean, onReady: () => void) {
 <Text accessibilityRole="header" style={u.eyebrow}>On this device</Text><View style={s.settingsGroup}><SettingsRow icon="swap-horizontal-outline" title="Backup & transfer" subtitle="Move profiles and settings to another device" onPress={() => open({ type: 'backup' })} /><View style={u.divider} /><SettingsRow icon="folder-outline" title="Library & storage" subtitle="Cache and viewing history" onPress={() => open({ type: 'storage' })} /><View style={u.divider} /><SettingsRow icon="lock-closed-outline" title="Privacy & storage" subtitle="What stays on your device" onPress={() => open({ type: 'privacy' })} /><View style={u.divider} /><SettingsRow icon="time-outline" title="Version history" subtitle={`What’s new · ${appVersion}`} onPress={() => open({ type: 'history' })} /></View>
     <View style={{ gap: 8 }}><Text accessibilityRole="header" style={u.eyebrow}>Support GlowTV</Text><Pressable accessibilityRole="link" accessibilityLabel="Buy me a coffee" accessibilityHint="Opens the optional support website in your browser" onPress={() => { void Linking.openURL('https://buymeacoffee.com/hexorbd').catch(() => setMessage({text:'Couldn’t open the support page. You can visit buymeacoffee.com/hexorbd in your browser.',tone:'error'})); }} style={({ pressed }) => [u.card, { backgroundColor: colors.panel, borderColor: colors.line, opacity: pressed ? .8 : 1 }]}><View style={u.row}><View style={{ width: 32, height: 48, alignItems: 'center', justifyContent: 'center' }}><Icon name="cafe-outline" color={colors.text} size={23} /></View><View style={{ flex: 1, gap: 8 }}><Text style={[u.label, { color: colors.text }]}>Buy me a coffee</Text><Text style={[u.small, { color: colors.secondary }]}>Free to use. Optional support is appreciated.</Text></View><Icon name="open-outline" size={18} color={colors.secondary} /></View></Pressable></View>
     {!mobileAndroid && leaveDemoButton}
+    {mobileAndroid && <AndroidUpdate settings/>}
     <View style={{ gap: 8, paddingHorizontal: 8 }}><Text style={u.small}>Made for the content you bring. No channels or subscriptions are included.</Text><Text style={u.small}>{`GlowTV ${appVersion} · GPL-3.0-only`}</Text></View>
     </View>
     </View>
