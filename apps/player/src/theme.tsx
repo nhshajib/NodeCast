@@ -5,9 +5,18 @@ import type { TextStyle, ViewStyle, ImageStyle } from 'react-native';
 export type ThemeChoice = 'light' | 'dark' | 'system';
 export const androidDesign = Platform.OS === 'android' || process.env.EXPO_PUBLIC_DESIGN_PLATFORM === 'android';
 export const tvDesign = process.env.EXPO_PUBLIC_APP_VARIANT === 'tv' || Platform.isTV;
+export const mobileAndroid = Platform.OS === 'android' && !tvDesign;
 export const defaultTheme: ThemeChoice = androidDesign || tvDesign ? 'dark' : 'light';
 const light = { ...videoPalette, bg: palette.neutral.light, panel: palette.neutral.white, surface: palette.neutral.lightSurface, text: palette.neutral.ink, secondary: palette.neutral.muted, accent: palette.primary.action, link: palette.primary.link, mint: palette.primary.subtle, pale: palette.neutral.lightSurface, line: palette.neutral.lightBorder, danger: palette.semantic.red, amber: palette.neutral.muted, ink: palette.primary.ink, onAccent: palette.primary.ink, primary: palette.primary.action, primaryText: palette.primary.ink, selected: palette.primary.subtle, selectedText: palette.primary.ink, live: palette.semantic.red, featured: palette.primary.ink, videoTopScrim: palette.neutral.black+'B3',videoTransparent: palette.neutral.black+'00',focusOuter: palette.neutral.white, focusInner: palette.neutral.night, onVideo: palette.neutral.white, videoTrack: palette.neutral.darkBorder, videoScrim: palette.neutral.night+'D9', videoBackdrop: palette.neutral.night, dangerSurface: palette.semantic.lightSurface };
 const dark = { ...light, bg: tvDesign ? palette.neutral.night : palette.neutral.dark, panel: palette.neutral.darkPanel, surface: palette.neutral.darkSurface, text: palette.neutral.onDark, secondary: palette.neutral.darkMuted, link: palette.primary.onDark, mint: palette.primary.darkSubtle, pale: palette.neutral.darkSurface, line: palette.neutral.darkBorder, danger: palette.semantic.onDark, amber: palette.neutral.darkMuted, onAccent: palette.primary.onDark, selected: palette.primary.darkSubtle, selectedText: palette.primary.onDark, dangerSurface: palette.semantic.darkSurface };
+if (mobileAndroid) {
+  Object.assign(dark, {
+    bg:'#0A100F', panel:'#151F1D', surface:'#1B2926', pale:'#1B2926',
+    line:'#364540', text:'#F3F8F6', secondary:'#B3C2BC', featured:'#122820',
+    primary:'#55E9A5', primaryText:'#072C1D', accent:'#55E9A5', link:'#77EBB6',
+    selected:'#1B4533', selectedText:'#BAF5D8', mint:'#1B4533',
+  });
+}
 export const colors: { [K in keyof typeof light]: string } = { ...(defaultTheme === 'dark' ? dark : light) };
 let darkMode = defaultTheme === 'dark';
 export function isDarkTheme() { return darkMode; }

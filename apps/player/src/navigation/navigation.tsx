@@ -11,7 +11,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Stack, Tabs, useFocusEffect, useIsFocused, useLocalSearchParams, usePreventRemove, useNavigation, usePathname } from 'expo-router';
 import { NativeTabs } from 'expo-router/native-tabs';
-import { androidDesign, isDarkTheme, useThemeChoice } from '../theme';
+import { androidDesign, mobileAndroid, isDarkTheme, useThemeChoice } from '../theme';
 import { FamilyChallengeHost } from '../FamilyControls';
 import { ScreenFocusProvider, useReducedMotion } from '../NavigationMotion';
 import WelcomeScreen from '../WelcomeScreen';
@@ -61,7 +61,8 @@ function RootNavigatorContent() {
   const insets=useSafeAreaInsets();
   const miniLayout=useMeasuredMiniPlayerBottom();
   const blocked = !!(player.element && !player.minimized);
-  const navigationBlocked=blocked||resetPending;
+  const welcomeVisible = c.welcome && !c.booting && c.family.ready;
+  const navigationBlocked=blocked||resetPending||(mobileAndroid && welcomeVisible);
   return <View ref={miniLayout.root} onLayout={miniLayout.measure} style={{ flex: 1, backgroundColor: colors.bg }}>
     <StatusBar hidden={player.fullscreen && !!player.element} barStyle={blocked || isDarkTheme() ? 'light-content' : 'dark-content'} />
     <View style={{ flex: 1 }} pointerEvents={navigationBlocked ? 'none' : 'auto'} aria-hidden={navigationBlocked} accessibilityElementsHidden={navigationBlocked} importantForAccessibility={navigationBlocked ? 'no-hide-descendants' : 'auto'}>
@@ -82,7 +83,7 @@ function RootNavigatorContent() {
       {player.minimized && <View style={{ position: 'absolute', top: 0, bottom: 0, left: 0, right: 0, flexDirection: 'row' }}><Pressable noFeedback accessibilityRole="button" accessibilityLabel={`Return to ${player.session?.item.name}`} onPress={player.restore} style={{ flex: 1 }} /><Pressable accessibilityRole="button" accessibilityLabel="Close mini player" onPress={player.close} style={{ width: 44, height: 44, backgroundColor: colors.videoControl, alignItems: 'center', justifyContent: 'center' }}><Icon name="close" color={colors.onVideo} /></Pressable></View>}
     </SafeAreaView>}
     <MessageBanner />
-    {c.welcome && !c.booting && c.family.ready && <View style={{ position: 'absolute', top: 0, bottom: 0, left: 0, right: 0, zIndex: 50 }}><WelcomeScreen onStart={c.onboardStart} onDemo={c.onboardDemo} /></View>}
+    {welcomeVisible && <View style={{ position: 'absolute', top: 0, bottom: 0, left: 0, right: 0, zIndex: 50 }}><WelcomeScreen onStart={c.onboardStart} onDemo={c.onboardDemo} /></View>}
     {(c.booting || !c.family.ready || resetPending) && <SafeAreaView style={[u.root, u.center, { position: 'absolute', top: 0, bottom: 0, left: 0, right: 0, zIndex: 60 }]}>
       {c.booting || (resetPending&&c.family.ready) ? <><ActivityIndicator color={colors.link} /><Text style={u.small}>{c.booting?'Making yourself at home…':'Loading your restored library…'}</Text></> : <><Text style={u.body}>{c.family.loadFailed ? 'Could not read family protection.' : 'Loading local protection…'}</Text>{c.family.loadFailed && <Button title="Open recovery options" onPress={c.family.request} />}<Text style={u.small}>If this stays here, restart the app before changing profiles.</Text></>}
     </SafeAreaView>}

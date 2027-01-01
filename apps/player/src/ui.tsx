@@ -8,7 +8,7 @@ import type { IconName } from './icons';
 import { space, control, tvType, typeScale, layout } from './designTokens';
 export type { IconName } from './icons';
 export { colors } from './theme';
-import { colors, themedStyles, isDarkTheme, androidDesign, tvDesign } from './theme';
+import { colors, themedStyles, isDarkTheme, androidDesign, tvDesign, mobileAndroid } from './theme';
 
 export function Icon({ name, size = 22, color = colors.text }: { name: IconName; size?: number; color?: string }) { return <AppIcon name={name} size={size} color={color} />; }
 export function Button({ title, onPress, variant = 'primary', busy = false, disabled = false, icon, accessibilityLabel, nativeID, selected, expanded, accessibilityRole='button' }: {
@@ -50,7 +50,8 @@ export function Notice({ children, danger = false }: { children: React.ReactNode
   return <View accessibilityRole={danger?'alert':undefined} accessibilityLiveRegion={danger?'assertive':'polite'} style={[u.notice, danger && { backgroundColor: colors.dangerSurface }]}><Text style={[u.small, danger && { color: colors.danger }]}>{children}</Text></View>;
 }
 export function SectionHeading({ title, action, onAction }: { title: string; action?: string; onAction?: () => void }) {
-  return <View style={u.between}><H2 style={{flex:1,minWidth:0}}>{title}</H2>{action && <Pressable accessibilityRole="button" hitSlop={4} style={{ minHeight: 44, justifyContent: 'center', paddingLeft: 8 }} onPress={onAction}><Text style={u.link}>{action}</Text></Pressable>}</View>;
+  return <View style={u.between}><H2 style={{flex:1,minWidth:0}}>{title}</H2>{action && <Pressable accessibilityRole="button" accessibilityLabel={mobileAndroid ? [action,title].join(', ') : undefined}
+    hitSlop={4} style={{ minHeight: mobileAndroid?control.touch:44, minWidth:mobileAndroid?control.touch:undefined, maxWidth:mobileAndroid?'48%':undefined, justifyContent: 'center', paddingLeft: 8 }} onPress={onAction}><Text style={u.link}>{action}</Text></Pressable>}</View>;
 }
 export const u = themedStyles(() => ({
   root: { flex: 1, backgroundColor: colors.bg }, center: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 16 },
@@ -59,9 +60,9 @@ export const u = themedStyles(() => ({
   label: { fontSize: typeScale.label, lineHeight: 21, color: colors.text, fontWeight: '500' }, eyebrow: { fontSize: 13, lineHeight: 18, fontWeight: '500', letterSpacing: 0, color: colors.secondary },
   between: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 16 }, row: { flexDirection: 'row', alignItems: 'center', gap: 16 },
   section: { gap: space.sm },
-  card: { backgroundColor: colors.panel, borderRadius: 16, padding: 16, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.line, gap: space.sm },
-  button: { minHeight: tvDesign?control.input:control.touch, paddingVertical: space.xs, paddingHorizontal: space.sm, backgroundColor: colors.primary, borderRadius: tvDesign?16:12, justifyContent: 'center', alignItems: 'center', flexDirection: 'row', gap: space.xs },
-  buttonText: { fontSize: tvDesign ? tvType.button : 15, color: colors.primaryText, fontWeight: '600', textAlign: 'center', flexShrink: 1 }, secondaryButton: { backgroundColor: colors.surface, borderWidth: 0, borderColor: colors.line },
+  card: { backgroundColor: colors.panel, borderRadius: mobileAndroid?22:16, padding: 16, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.line, gap: space.sm },
+  button: { minHeight: tvDesign?control.input:control.touch, paddingVertical: space.xs, paddingHorizontal: space.sm, backgroundColor: colors.primary, borderRadius: mobileAndroid?28:tvDesign?16:12, justifyContent: 'center', alignItems: 'center', flexDirection: 'row', gap: space.xs },
+  buttonText: { fontSize: tvDesign ? tvType.button : 15, color: colors.primaryText, fontWeight: '600', textAlign: 'center', flexShrink: 1 }, secondaryButton: { backgroundColor: colors.surface, borderWidth: mobileAndroid?1:0, borderColor: colors.line },
   iconButton: { width: control.touch, height: control.touch, borderRadius: 12, backgroundColor: 'transparent', alignItems: 'center', justifyContent: 'center' },
   input: { outlineWidth: 0, backgroundColor: colors.panel, borderRadius: 16, borderWidth: 1, borderColor: colors.line, padding: 16, color: colors.text, fontSize: tvDesign?18:16, minHeight: control.input },
   fieldLabel: { fontSize: tvDesign ? tvType.small : 13, fontWeight: '600', color: colors.text }, link: { color: colors.link, fontSize: tvDesign ? tvType.small : 13, fontWeight: '700' },

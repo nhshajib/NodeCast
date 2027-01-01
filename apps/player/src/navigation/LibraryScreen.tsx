@@ -10,7 +10,8 @@ import type { ListRenderItem } from 'react-native';
 import Pressable from '../FocusPressable';
 import RetainedList from '../RetainedList';
 import SearchScopeControl from '../SearchScope';
-import { androidDesign, useThemeChoice } from '../theme';
+import {actionSize} from './shared';
+import { mobileAndroid, androidDesign, useThemeChoice } from '../theme';
 import { sortMedia } from '../libraryPreferences';
 import { createSearchIndex, searchIndex } from '../catalog';
 import { createRankedSearch } from '../catalogQuery';
@@ -28,13 +29,13 @@ const PosterItem = React.memo(function PosterItem({ item, favorite, width, onPla
   useThemeChoice();
   return <View style={{ width, maxWidth:width, marginBottom: 24, gap: 8 }}>
     <Pressable accessibilityRole="button" accessibilityLabel={`Open ${item.name}, ${item.kind==='live'?'live, ':''}${item.group}`} accessibilityHint="Touch and hold for lists and more options" accessibilityActions={[{ name: 'longpress', label: 'More options' }]} onAccessibilityAction={() => onOptions(item)} onLongPress={() => onOptions(item)} onPress={() => onPlay(item)} style={{ gap: 8 }}><View style={{ aspectRatio: 0.73, width: '100%', borderRadius: 12, overflow: 'hidden', backgroundColor: colors.pale }}><Artwork item={item} poster /></View><View style={{minHeight:56,paddingRight:48,gap:0}}><Text numberOfLines={2} style={{ fontSize: 14, lineHeight:19,fontWeight: '500', color: colors.text }}>{item.name}</Text><Text numberOfLines={1} style={u.small}>{item.group}</Text></View></Pressable>
-    <Pressable accessibilityRole="button" accessibilityLabel={`${favorite ? 'Remove' : 'Add'} ${item.name} ${favorite ? 'from' : 'to'} favorites`} onPress={() => onFavorite(item)} style={{ position: 'absolute', right: 0, bottom: 8, width: 44, height: 44, borderRadius: 12, backgroundColor: 'transparent', alignItems: 'center', justifyContent: 'center' }}><Icon name={favorite ? 'heart' : 'heart-outline'} size={17} color={colors.link} /></Pressable>
+    <Pressable accessibilityRole="button" accessibilityLabel={`${favorite ? 'Remove' : 'Add'} ${item.name} ${favorite ? 'from' : 'to'} favorites`} onPress={() => onFavorite(item)} style={{ position: 'absolute', right: 0, bottom: 8, width: actionSize, height: actionSize, borderRadius: 12, backgroundColor: 'transparent', alignItems: 'center', justifyContent: 'center' }}><Icon name={favorite ? 'heart' : 'heart-outline'} size={17} color={mobileAndroid && !favorite ? colors.secondary : colors.link} /></Pressable>
   </View>;
 });
 const RowItem = React.memo(function RowItem({ item, favorite, demo, onPlay, onFavorite, onOptions }: { item: Media; favorite: boolean; demo: boolean; onPlay: (item: Media) => void; onFavorite: (item: Media) => void; onOptions: (item: Media) => void }) {
   useThemeChoice();
   return <View style={s.mediaRow}>
-    <Pressable accessibilityRole="button" accessibilityLabel={`Open ${item.name}, ${item.kind==='live'?'live, ':''}${item.group}`} onPress={() => onPlay(item)} style={[u.row, { flex: 1, gap: 16 }]}><Artwork item={item} /><View style={{ flex: 1, gap: 8 }}><Text numberOfLines={2} style={[u.label, { fontSize: 14, lineHeight: 20 }]}>{item.name}</Text><View style={[u.row, { gap: 8 }]}>{item.kind === 'live' && <LiveDot />}<Text numberOfLines={2} style={[u.small, { flex: 1 }]}>{demo ? 'Public sample' : item.group}</Text></View></View></Pressable>
+    <Pressable accessibilityRole="button" accessibilityLabel={`Open ${item.name}, ${item.kind==='live'?'live, ':''}${item.group}`} onPress={() => onPlay(item)} style={[u.row, { flex: 1, gap: 16 }]}><Artwork item={item} /><View style={{ flex: 1, gap: 8 }}><Text numberOfLines={2} style={[u.label, { fontSize: 14, lineHeight: 20 }]}>{item.name}</Text><View style={[u.row, { gap: 8 }]}>{item.kind === 'live' && <LiveDot />}<Text numberOfLines={2} style={[u.small, { flex: 1 }]}>{demo ? (mobileAndroid ? 'Demo library' : 'Public sample') : item.group}</Text></View></View></Pressable>
     {<Pressable accessibilityRole="button" accessibilityLabel={`Options for ${item.name}`} onPress={() => onOptions(item)} style={s.iconAction}><Icon name="ellipsis-horizontal" size={20} color={colors.secondary} /></Pressable>}
     <Pressable accessibilityRole="button" accessibilityLabel={`${favorite ? 'Remove' : 'Add'} ${item.name} ${favorite ? 'from' : 'to'} favorites`} onPress={() => onFavorite(item)} style={s.iconAction}><Icon name={favorite ? 'heart' : 'heart-outline'} size={21} color={favorite ? colors.link : colors.secondary} /></Pressable>
   </View>;
