@@ -30,7 +30,7 @@ def shot(name):OUT.joinpath(name).write_bytes(subprocess.check_output(['adb','ex
 def explore_fresh_demo():
  click('Explore demo')
  deadline=time.monotonic()+20
- while any(n.get('content-desc')=='Add playlist' and n.get('clickable')=='true' for n in dump().iter('node')):
+ while any(n.get('content-desc')=='Explore demo' and n.get('clickable')=='true' for n in dump().iter('node')):
   if time.monotonic()>deadline:raise RuntimeError('The foreground welcome screen did not close after Explore demo')
   time.sleep(.2)
 try:
