@@ -234,7 +234,19 @@ def wait_for_native_video(timeout=45):
  raise AssertionError('Native decoder did not expose the original green scene within 45 seconds')
 package='com.nhshajib.nodecast'+('.tv'if TV else '')
 try:
- apk=next(Path('apk').rglob('GlowTV-TV.apk' if TV else 'GlowTV.apk'));adb('install',str(apk))
+ apk=next(Path('apk').rglob('GlowTV-TV.apk' if TV else 'GlowTV.apk'))
+ # Exercise real package replacement on the disposable phone emulator.
+ upgrade = not TV and json.loads((APP/'app.json').read_text())['expo']['android']['versionCode']==10009
+ if upgrade:
+  import hashlib
+  previous=Path('/tmp/glowtv-mobile-10008.apk')
+  subprocess.run(['curl','-fsSL','--retry','3','-o',str(previous),'https://github.com/nhshajib/NodeCast/releases/download/glowtv-v1.0.6/GlowTV.apk'],check=True)
+  with previous.open('rb') as source:
+   assert hashlib.file_digest(source,'sha256').hexdigest()=='86b96f324cc9e36119a191e2eaf51a35565b7952e0b058553cf29ea75fca2f1c'
+  adb('install',str(previous))
+  assert 'versionCode=10008 ' in adb('shell','dumpsys','package',package)
+ else:
+  adb('install',str(apk))
  # A fresh API 35 AVD can leave its Pixel Launcher ANR over another app.
  # Clear only that known system-launcher failure before starting GlowTV.
  # Never dismiss an ANR belonging to the app under test.
@@ -250,7 +262,7 @@ try:
   # opens on M3U, and this fixture is an Xtream server.
   find('Add your playlist',timeout=45);click('Add your playlist');click('Xtream Codes')
  else:
-  click('Get started')
+  click('Get started' if upgrade else 'Add playlist')
  for label,value in [('Profile name','GlowTVDemo'),('Server address','http://10.0.2.2:9090'),('Username','example'),('Password','example')]:fill(label,value)
  dismiss_phone_keyboard();capture('playlists')
  # The final Go key submits on TV; phone verifies the explicit Connect action.
@@ -259,6 +271,15 @@ try:
  time.sleep(4)
  if not TV:
   find('Evening studio',timeout=45)
+  if upgrade:
+   adb('shell','am','force-stop',package)
+   adb('install','-r',str(apk))
+   assert 'versionCode=10009 ' in adb('shell','dumpsys','package',package)
+   adb('shell','am','start','-W','-n',package+'/.MainActivity')
+   time.sleep(8)
+   find('Watch Evening studio, live, Original demos',timeout=60)
+   print('Verified 10008 -> 10009 in-place upgrade with retained playlist',flush=True)
+   (OUT/'emulator-mobile-upgrade.json').write_text(json.dumps(dict(previous=10008,current=10009,retainedPlaylist=True)))
   assert not any(n.get('content-desc')=='Connect playlist' for n in h.dump().iter('node')),'Playlist form must close before checking the first native tab selection'
  if TV:
   click('Live TV');click('Save favorite: Evening studio');home();click('Settings');click('Library organization',True)
